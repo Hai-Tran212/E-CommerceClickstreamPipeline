@@ -1,0 +1,4 @@
+source_record_id,t_dat,customer_id,article_id,price,sales_channel_id,available_at
+tx008,2026-10-01,c001,0001,,1,2026-10-02T01:00:00Z
+tx009,not-a-date,c001,0001,not-a-number,2,2026-10-02T01:00:00Z
+tx010,2026-10-01,c001,0001,7.00,99,2026-10-02T01:00:00Z

@@ -1,4 +1,9 @@
-"""Small correctness checks for the learning profiler."""
+"""Correctness checks for the current learning profiler.
+
+These cover global keys, weighted blanks, multiline records, exact identifiers,
+chunk invariance, parse failures, empty input, and nonfinite values. The obsolete
+tests for the removed optional reference implementation have been retired.
+"""
 
 import importlib.util
 from pathlib import Path

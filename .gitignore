@@ -1,5 +1,7 @@
 # Python-generated files
 __pycache__/
+.pytest_cache/
+.ruff_cache/
 *.py[oc]
 build/
 dist/
@@ -13,5 +15,7 @@ wheels/
 # Data
 data/
 
-# docs/
-docs/ 
+# Local study notes, interview assessments, and learning audit reports
+/docs/phase_0_*.md
+/docs/phase_0_*.json
+

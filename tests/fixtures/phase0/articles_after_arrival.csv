@@ -1,0 +1,4 @@
+article_id,prod_name,product_group_name,detail_desc
+0001,Practice Jacket,Garment,A synthetic jacket
+0002,Practice Shirt,Garment,
+0999,Late Practice Article,Garment,A synthetic article supplied after the baseline lookup
