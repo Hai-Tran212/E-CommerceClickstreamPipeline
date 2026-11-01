@@ -1,6 +1,9 @@
 import os
+from dotenv import load_dotenv
 import psycopg
 
+load_dotenv(".env")
+    
 with psycopg.connect(
     host=os.environ["POSTGRES_HOST"],
     port=os.environ["POSTGRES_PORT"],

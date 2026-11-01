@@ -18,4 +18,13 @@ data/
 # Local study notes, interview assessments, and learning audit reports
 /docs/phase_0_*.md
 /docs/phase_0_*.json
+/docs/phase_1_*.md
+/docs/phase_1_*.json
 
+# Standalone learning exercises (not imported by the project)
+/scripts/phase1/example.py
+/scripts/phase1/identity_practice.py
+/scripts/phase1/chunk_practice.py
+
+# Interview-only inputs; keep application test fixtures tracked
+/tests/fixtures/phase0_assessment/

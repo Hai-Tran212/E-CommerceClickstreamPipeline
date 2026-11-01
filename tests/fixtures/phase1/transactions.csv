@@ -1,0 +1,4 @@
+t_dat,customer_id,article_id,price,sales_channel_id
+2026-10-01,c1,0007,10.00,1
+2026-10-01,c1,0007,10.00,1
+2026-10-02,c2,0008,5.00,2
