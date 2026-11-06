@@ -1,0 +1,4 @@
+customer_id,FN,Active,club_member_status,fashion_news_frequency,age,postal_code
+c1,1.0,1.0,ACTIVE,Regularly,29,00100
+c2,,,ACTIVE,NONE,,00007
+c3,1.0,,PRE-CREATE,None,not-an-age,00999

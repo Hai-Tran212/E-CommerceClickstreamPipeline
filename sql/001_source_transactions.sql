@@ -1,6 +1,6 @@
 CREATE SCHEMA IF NOT EXISTS source;
 
-CREATE TABLE source.sales_transactions (
+CREATE TABLE IF NOT EXISTS source.sales_transactions (
     source_record_id TEXT PRIMARY KEY,
     t_dat TEXT,
     customer_id TEXT,
