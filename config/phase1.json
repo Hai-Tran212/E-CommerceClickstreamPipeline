@@ -1,0 +1,16 @@
+{
+  "dataset_version": "fixture-v2",
+  "batch_id": "batch-001",
+  "published_at": "2026-10-28T01:00:00+00:00",
+  "chunk_size": 2,
+  "transactions": {
+    "csv": "tests/fixtures/phase1/transactions.csv",
+    "logical_filename": "transactions.csv",
+    "manifest": "data/source_manifests/fixture-v2/transactions.json"
+  },
+  "customers": {
+    "csv": "tests/fixtures/phase1/customers.csv",
+    "logical_filename": "customers.csv",
+    "manifest": "data/source_manifests/fixture-v2/customers.json"
+  }
+}

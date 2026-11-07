@@ -66,15 +66,16 @@ def test_changed_source_is_rejected_before_connect(tmp_path, monkeypatch):
     original = FIXTURE_PATH.read_text(encoding="utf-8")
     changed_path.write_text(original.replace("10.00", "99.00", 1), encoding="utf-8")
 
-    monkeypatch.setattr(replay, "CSV_FILE_PATH", changed_path)
-    monkeypatch.setattr(replay, "MANIFEST_PATH", manifest_path)
+    settings = replay.replay_settings()
+    settings["transactions"]["csv"] = str(changed_path)
+    settings["transactions"]["manifest"] = str(manifest_path)
 
     def unexpected_connect(*args, **kwargs):
         pytest.fail("A mismatched source must be rejected before connecting")
 
-    monkeypatch.setattr(replay.psycopg, "connect", unexpected_connect)
+    monkeypatch.setattr(replay, "connect_database", unexpected_connect)
     with pytest.raises(ValueError, match="checksum mismatch"):
-        replay.main()
+        replay.main(settings)
 
 
 def test_missing_manifest_is_not_created_automatically(tmp_path):

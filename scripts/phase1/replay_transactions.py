@@ -1,16 +1,19 @@
 """Replay an immutable CSV snapshot into PostgreSQL, one chunk at a time."""
 
+import argparse
 import csv
 import json
-import os
 from datetime import UTC, datetime
 from pathlib import Path
 
-import psycopg
-from dotenv import load_dotenv
-
 from scripts.phase0.source_identity import source_id
 from scripts.phase1.checksum_practice import file_sha256
+from src.ingestion.settings import (
+    aware_time,
+    connect_database,
+    project_path,
+    replay_settings,
+)
 
 # Paths start at ecommerce/, regardless of the terminal's working directory.
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -59,9 +62,15 @@ def validate_source_manifest(csv_path, manifest_path, version, filename):
         raise ValueError("Source checksum mismatch: investigate the registered version")
 
 
-def build_record_value(source_row_number, row):
+def build_record_value(source_row_number, row, settings=None):
     """Keep business values as strings and attach stable replay metadata."""
-    record_id = source_id(DATASET_VERSION, LOGICAL_FILENAME, source_row_number)
+    version = settings["dataset_version"] if settings else DATASET_VERSION
+    filename = (
+        settings["transactions"]["logical_filename"] if settings else LOGICAL_FILENAME
+    )
+    published_at = aware_time(settings["published_at"]) if settings else AVAILABLE_AT
+    batch_id = settings["batch_id"] if settings else REPLAY_BATCH_ID
+    record_id = source_id(version, filename, source_row_number)
     return (
         record_id,  # 0: source_record_id
         row["t_dat"],  # 1: t_dat
@@ -69,9 +78,9 @@ def build_record_value(source_row_number, row):
         row["article_id"],  # 3: article_id
         row["price"],  # 4: price
         row["sales_channel_id"],  # 5: sales_channel_id
-        AVAILABLE_AT,  # 6: available_at
-        REPLAY_BATCH_ID,  # 7: replay_batch_id
-        LOGICAL_FILENAME,  # 8: source_file
+        published_at,  # 6: available_at
+        batch_id,  # 7: replay_batch_id
+        filename,  # 8: source_file
         source_row_number,  # 9: source_row_number
     )
 
@@ -111,7 +120,7 @@ def process_chunk(conn, chunk):
     return inserted, already_present
 
 
-def replay_csv(conn, csv_path, chunk_size):
+def replay_csv(conn, csv_path, chunk_size, settings=None):
     """Read bounded chunks with one global parsed row counter."""
     if chunk_size <= 0:
         raise ValueError("chunk_size must be positive")
@@ -133,7 +142,7 @@ def replay_csv(conn, csv_path, chunk_size):
             if None in row or any(row[name] is None for name in BUSINESS_FIELDS):
                 raise ValueError(f"Malformed CSV record at parsed row {row_number}")
 
-            chunk.append(build_record_value(row_number, row))
+            chunk.append(build_record_value(row_number, row, settings))
             if len(chunk) == chunk_size:
                 inserted, already_present = process_chunk(conn, chunk)
                 total_inserted += inserted
@@ -148,24 +157,26 @@ def replay_csv(conn, csv_path, chunk_size):
     return total_inserted, total_already_present
 
 
-def main():
-    load_dotenv(PROJECT_ROOT / ".env")
-
+def main(settings=None):
+    settings = settings or replay_settings()
+    entry = settings["transactions"]
     # Verify the source before opening a database connection.
     validate_source_manifest(
-        CSV_FILE_PATH, MANIFEST_PATH, DATASET_VERSION, LOGICAL_FILENAME
+        project_path(entry["csv"]),
+        project_path(entry["manifest"]),
+        settings["dataset_version"],
+        entry["logical_filename"],
     )
-    print("Source manifest verified:", DATASET_VERSION, LOGICAL_FILENAME)
+    print(
+        "Source manifest verified:",
+        settings["dataset_version"],
+        entry["logical_filename"],
+    )
 
-    with psycopg.connect(
-        host=os.environ["POSTGRES_HOST"],
-        port=os.environ["POSTGRES_PORT"],
-        dbname=os.environ["POSTGRES_DB"],
-        user=os.environ["POSTGRES_USER"],
-        password=os.environ["POSTGRES_PASSWORD"],
-        connect_timeout=5,
-    ) as conn:
-        inserted, already_present = replay_csv(conn, CSV_FILE_PATH, CHUNK_SIZE)
+    with connect_database("writer") as conn:
+        inserted, already_present = replay_csv(
+            conn, project_path(entry["csv"]), settings["chunk_size"], settings
+        )
 
     print("Total inserted:", inserted)
     print("Total already present:", already_present)
@@ -173,4 +184,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", default="config/phase1.json")
+    main(replay_settings(parser.parse_args().config))

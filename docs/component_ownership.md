@@ -1,27 +1,28 @@
 # Component Ownership
 
-This is a planned architecture note for the learning project. Folder existence and a proposed executable name do not mean a production component has been implemented. Phase 0 scripts are learning probes; Phase 1 builds replay and ingestion.
+Phase 1 replay, simulated Catalog API, SQL/HTTP acquisition and local Bronze completion are implemented and verified on fixtures. Silver, Gold and reporting below remain planned. See the [Phase 1 file graph](phase1_architecture.md) for the actual function flow and operating assumptions.
 
 **Vocabulary:** a component is a part with one responsibility; an interface is how another component communicates with it; a boundary is where that communication happens.
 
-## Data flow and planned executables
+## Data flow and entry points
 
 ```text
 transaction/customer CSVs
-    -> src/replay/load_transactions.py and load_customers.py [planned]
+    -> scripts/phase1/replay_transactions.py and replay_customers.py
     -> PostgreSQL source tables
-    -> src/ingestion/extract_transactions.py and extract_customers.py [planned]
+    -> scripts/phase1/extract_postgres.py -> src/ingestion/postgres.py
     -> completed Bronze file batches
 
 articles.csv
-    -> apps/catalog_api/main.py [planned simulated HTTP API]
-    -> src/ingestion/extract_catalog.py [planned HTTP client]
+    -> apps/catalog_api/main.py [simulated HTTP API]
+    -> scripts/phase1/extract_catalog.py
+    -> src/ingestion/catalog.py and catalog_client.py [HTTP client]
     -> completed Bronze file batches
 
 Bronze -> notebooks/ Silver validation -> SQL/Spark Gold model -> Power BI
 ```
 
-Names above are proposed entry points; reconcile them with Phase 1 when implementing. SQL and HTTP provide different source interfaces even though both simulations start from static CSVs.
+Both ingestion paths use `src/ingestion/bronze.py` for verified output and completion metadata. SQL and HTTP provide different source interfaces even though both simulations start from static CSVs. Configuration and credentials use `src/ingestion/settings.py`; writer and extractor credentials are separate.
 
 ## Ownership table
 

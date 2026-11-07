@@ -1,0 +1,2 @@
+# Source registration hashes exact bytes; keep fixture bytes stable on Windows.
+tests/fixtures/**/*.csv text eol=lf

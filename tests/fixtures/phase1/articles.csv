@@ -1,0 +1,4 @@
+article_id,product_code,prod_name,product_type_no,product_type_name,product_group_name,graphical_appearance_no,graphical_appearance_name,colour_group_code,colour_group_name,perceived_colour_value_id,perceived_colour_value_name,perceived_colour_master_id,perceived_colour_master_name,department_no,department_name,index_code,index_name,index_group_no,index_group_name,section_no,section_name,garment_group_no,garment_group_name,detail_desc
+0007,000,Practice Coat,001,Coat,Garment,001,Solid,01,Black,01,Dark,01,Black,001,Practice,A,Practice,01,Practice,01,Practice,01,Practice,A synthetic coat
+0008,000,Practice Shirt,002,Shirt,Garment,001,Solid,02,White,02,Light,02,White,001,Practice,A,Practice,01,Practice,01,Practice,01,Practice,
+0009,000,Practice Hat,003,Hat,Accessory,001,Solid,03,Blue,01,Dark,03,Blue,001,Practice,A,Practice,01,Practice,01,Practice,01,Practice,A synthetic hat
