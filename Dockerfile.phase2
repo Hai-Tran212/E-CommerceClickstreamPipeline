@@ -1,0 +1,13 @@
+FROM eclipse-temurin:11.0.29_7-jre-jammy AS java
+FROM python:3.11.14-slim-bookworm
+COPY --from=java /opt/java/openjdk /opt/java/openjdk
+ENV JAVA_HOME=/opt/java/openjdk
+ENV PATH="/opt/phase2-venv/bin:/opt/java/openjdk/bin:${PATH}"
+ENV UV_PROJECT_ENVIRONMENT=/opt/phase2-venv
+ENV PYSPARK_PYTHON=/opt/phase2-venv/bin/python
+ENV SPARK_LOCAL_IP=127.0.0.1
+RUN pip install --no-cache-dir uv==0.8.17
+WORKDIR /workspace/ecommerce
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --extra silver --no-install-project
+CMD ["python", "-m", "scripts.phase2.verify_phase2"]

@@ -1,5 +1,12 @@
 # Ecommerce data engineering lab
 
+Phase 2 adds typed PySpark/Delta Silver releases, identity-aware deduplication,
+quarantine, exact lookup joins, quality metrics and a safe incremental event ledger.
+See [Phase 2 setup, flow and verification](docs/phase2_architecture.md) and
+[quality rules](docs/dq_rules.md). Private Vietnamese study notes for phases 0–2
+start at `docs/private/README.md`. Each phase's README includes reading order,
+interview priorities and practice commands. These notes remain local and Git-ignored.
+
 Phase 1 implements immutable CSV replay into PostgreSQL, a frozen Catalog HTTP API,
 and acquisition into local Bronze with verified files, completion manifests and
 independent SQL checkpoints. The source interfaces are simulators built from static

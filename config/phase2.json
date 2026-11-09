@@ -1,0 +1,7 @@
+{
+  "windows": {
+    "transactions": ["data/bronze/transactions/fixture-window-001/completion.json"],
+    "customers": ["data/bronze/customers/fixture-window-001/completion.json"],
+    "articles": ["data/bronze/articles/catalog-fixture-001/completion.json"]
+  }
+}

@@ -1,0 +1,4 @@
+*
+!Dockerfile.phase2
+!pyproject.toml
+!uv.lock
