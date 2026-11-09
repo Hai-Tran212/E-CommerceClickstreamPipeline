@@ -40,7 +40,10 @@ Every attempt lives under `data/phase3/gold/<run-id>/attempt-NNNN/`. The
 `reconciliation.json` records UTC check time, exact source/window plan, Silver and
 Gold row/value totals, differences, missing/extra ID counts and bounded samples,
 per-event payload differences, key defects and invalid line counts. Values are
-exact decimal strings. Per-event comparisons also catch swapped prices or source
+exact decimal strings. The audit records observed transaction source versions;
+mixed source versions block publication. Empty populations have no observed
+version; their exact upstream release remains bound by the input plan. Per-event
+comparisons also catch swapped prices or source
 references that totals and identity-set comparisons alone would miss.
 
 Failed reconciliation is written before raising. Earlier failures, such as

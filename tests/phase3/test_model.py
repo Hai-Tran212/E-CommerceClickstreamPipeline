@@ -24,7 +24,7 @@ def inputs(spark):
     )
     articles = spark.createDataFrame(
         [
-            (key, name, *([None] * (len(ARTICLE_FIELDS) - 2)))
+            (key, None, name, *([None] * (len(ARTICLE_FIELDS) - 3)))
             for key, name in [("0001", "Jacket"), ("0002", "Shirt")]
         ],
         ", ".join(f"{name} string" for name in ARTICLE_FIELDS),
@@ -45,6 +45,8 @@ def test_grain_unknowns_calendar_and_late_rebuild(spark):
     assert fact.filter("article_key = -1").first().source_record_id == "c"
     assert fact.filter("customer_key = -1").first().source_record_id == "d"
     assert tables["dim_dates"].filter("date_key <> -1").count() == 3
+    assert report["dimensions"]["dim_dates"]["first_day"] == "2026-10-01"
+    assert report["dimensions"]["dim_dates"]["last_day"] == "2026-10-03"
     assert all(item["rows"] == 5 for item in report["join_boundaries"])
     late_articles = articles.unionByName(
         articles.limit(1).withColumn("article_id", F.lit("0999"))
@@ -65,6 +67,8 @@ def test_grain_unknowns_calendar_and_late_rebuild(spark):
 
 def test_duplicate_dimensions_and_missing_coverage_block(spark):
     sales, articles, customers = inputs(spark)
+    with pytest.raises(ValueError, match="accepted typed Silver"):
+        build_gold(sales.withColumn("sales_channel_id", F.lit("3")), articles, customers)
     dimensions = build_dimensions(sales, articles, customers)
     duplicate = {
         **dimensions,

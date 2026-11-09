@@ -108,6 +108,13 @@ def validate_dimensions(dimensions):
         .count()
     ):
         raise ValueError("Date keys must use YYYYMMDD")
+    report["dim_dates"].update(
+        {
+            "first_day": str(bounds.first) if bounds.first else None,
+            "last_day": str(bounds.last) if bounds.last else None,
+            "calendar_days": bounds.days,
+        }
+    )
     return report
 
 

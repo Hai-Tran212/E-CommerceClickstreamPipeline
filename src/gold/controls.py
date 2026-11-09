@@ -69,10 +69,21 @@ def reconcile(sales, fact, scope):
         and not any(gold_keys.values())
         and not bad_counts
     )
+    source_versions = (
+        [
+            row[0]
+            for row in sales.select("_source_version").distinct().limit(2).collect()
+        ]
+        if "_source_version" in sales.columns
+        else []
+    )
+    if len(source_versions) > 1:
+        passed = False
     return {
         "status": "PASSED" if passed else "FAILED",
         "checked_at": datetime.now(UTC).isoformat(),
         "scope": scope,
+        "transaction_source_versions": source_versions,
         "silver": silver,
         "gold": gold,
         "row_difference": silver["rows"] - gold["rows"],

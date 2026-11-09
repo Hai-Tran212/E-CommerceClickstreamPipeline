@@ -1,5 +1,13 @@
 # Ecommerce data engineering lab
 
+Phase 3 adds a Gold sales star with four dimensions, real Unknown members,
+per-join conservation checks, scoped Silver/Gold reconciliation and gated immutable
+Delta releases. Its SQL queries implement documented metrics and monthly article
+rankings with explicit tie policies. Start with the
+[Phase 3 run and verification guide](docs/phase3_architecture.md),
+[Gold model](docs/gold_model.md) and [metric dictionary](docs/metric_dictionary.md).
+Measured acceptance results are in [the Phase 3 gate](docs/phase3_gate.md).
+
 Phase 2 adds typed PySpark/Delta Silver releases, identity-aware deduplication,
 quarantine, exact lookup joins, quality metrics and a safe incremental event ledger.
 See [Phase 2 setup, flow and verification](docs/phase2_architecture.md) and

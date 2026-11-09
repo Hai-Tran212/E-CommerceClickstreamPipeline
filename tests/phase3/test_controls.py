@@ -48,3 +48,23 @@ def test_inner_join_loss_is_measured(spark):
     assert audit["row_difference"] == 1
     assert float(audit["value_difference"]) == 15
     assert audit["missing_ids"]["sample"] == [{"source_record_id": "c"}]
+
+
+def test_source_version_is_audited_and_mixing_is_blocked(spark):
+    sales, _, _ = inputs(spark)
+    sales = sales.withColumn("_source_version", F.lit("snapshot-v1"))
+    fact = sales.withColumnRenamed("price", "sales_value").withColumn(
+        "transaction_count", F.lit(1)
+    )
+    audit = reconcile(sales, fact, {})
+    assert audit["status"] == "PASSED"
+    assert audit["transaction_source_versions"] == ["snapshot-v1"]
+    mixed = sales.withColumn(
+        "_source_version",
+        F.when(F.col("source_record_id") == "a", F.lit("snapshot-v2")).otherwise(
+            F.col("_source_version")
+        ),
+    )
+    audit = reconcile(mixed, fact, {})
+    assert audit["status"] == "FAILED"
+    assert set(audit["transaction_source_versions"]) == {"snapshot-v1", "snapshot-v2"}
