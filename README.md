@@ -11,9 +11,11 @@ Measured acceptance results are in [the Phase 3 gate](docs/phase3_gate.md).
 Phase 2 adds typed PySpark/Delta Silver releases, identity-aware deduplication,
 quarantine, exact lookup joins, quality metrics and a safe incremental event ledger.
 See [Phase 2 setup, flow and verification](docs/phase2_architecture.md) and
-[quality rules](docs/dq_rules.md). Private Vietnamese study notes for phases 0–2
+[quality rules](docs/dq_rules.md). Private Vietnamese study notes for phases 0–3
 start at `docs/private/README.md`. Each phase's README includes reading order,
 interview priorities and practice commands. These notes remain local and Git-ignored.
+Phase 3 starts at `docs/private/phase3/README.md`, with seven lessons and paired
+solutions, a complete function/SQL reference and eight runnable coding exercises.
 
 Phase 1 implements immutable CSV replay into PostgreSQL, a frozen Catalog HTTP API,
 and acquisition into local Bronze with verified files, completion manifests and

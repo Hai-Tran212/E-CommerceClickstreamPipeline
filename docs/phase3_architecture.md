@@ -6,6 +6,75 @@ Units 3.1–3.7 build on the completed Phase 2 Silver contract. Read the
 Spark 3.5.7 / Delta 3.3.2 `silver` extra. No PostgreSQL/Spark dialect equivalence
 is assumed.
 
+## Bản đồ đọc source và tài liệu học
+
+Bộ học tiếng Việt theo cùng cấu trúc phase 1–2 nằm tại
+`docs/private/phase3/README.md`. Đọc README → bảy `lessons/` → bài A/B/C →
+`solutions/` tương ứng → `01_functions.md` khi cần tra source. Bộ này còn có
+`02_warehouse_live_coding.md`, `03_evidence.md`, `04_interview_workbook.md` và
+`practice_solutions.py`. Toàn bộ `docs/private/` tiếp tục là tài liệu local được
+Git bỏ qua theo quy ước hiện có.
+
+```mermaid
+flowchart TD
+    CFG[config/phase3.json] --> CLI[scripts/phase3/run_gold.py]
+    CLI --> PIPE[src/gold/pipeline.py]
+    SILVER[Silver completion and pinned Delta tables] --> PIPE
+    PIPE --> MODEL[src/gold/model.py]
+    MODEL --> STAR[Four dimensions and one sales fact]
+    STAR --> CTRL[src/gold/controls.py]
+    CTRL --> AUDIT[reconciliation.json]
+    AUDIT --> WRITE[src/silver/storage.py write_tables]
+    WRITE --> READBACK[Pinned readback and repeated controls]
+    READBACK --> COMPLETE[quality.json then Gold completion.json]
+    COMPLETE --> METRICS[src/gold/metrics.py]
+    QUERY[scripts/phase3/query_gold.py] --> METRICS
+    SQL[sql/gold/*.sql] --> METRICS
+    VERIFY[scripts/phase3/verify_phase3.py] --> PIPE
+    VERIFY --> METRICS
+    VERIFY --> GATE[gate.json and evidence pointer]
+```
+
+Mũi tên từ audit tới writes chỉ xảy ra khi reconciliation và các gates dimension/
+mapping pass. Failure ở build/write/readback không tạo completion; dữ liệu trong
+failed attempt được giữ để điều tra. Sơ đồ không biểu diễn một cross-table Delta
+transaction.
+
+| File / nhóm | Trách nhiệm | Caller hoặc output tiếp theo |
+|---|---|---|
+| `config/phase3.json` | Chọn một completed Silver release | `silver_input` |
+| `scripts/phase3/run_gold.py` | Parse CLI, tạo local Spark, gọi pipeline, stop trong finally | `run_phase3` |
+| `src/gold/model.py` | Accepted grain, dimensions, Unknown, sorted key lifecycle, required coverage, fact joins | Năm DataFrames và join report |
+| `src/gold/controls.py` | Exact totals, multiset/payload differences, source-version check, actual FK/mapping validation | Measured audit hoặc exception |
+| `src/gold/pipeline.py` | Input checksum binding, attempts, pinned reads, write/readback gates và completion | Completed immutable Gold release |
+| `src/silver/storage.py` | Delta write và version references được tái dùng | Năm table transactions độc lập |
+| `src/gold/metrics.py` | Load completed Gold, date/article population, temp views, query allowlist và display filters | Spark SQL result |
+| `sql/gold/` | Summary, daily, channel, article, channel share và monthly article ranking | Sáu query contracts |
+| `scripts/phase3/query_gold.py` | CLI queries với bounded display | In tối đa số rows đã chọn |
+| `scripts/phase3/verify_phase3.py` | Isolated Bronze/Silver/Gold oracle, fault injection, rebuild, late repair, metrics/ranking proof | `gate.json` |
+| `tests/phase3/` | Regression cho modeling, reconciliation, publication và SQL | Test results |
+
+Thứ tự đọc để hiểu hệ thống: `build_gold` → `entity_dimension/with_unknown` →
+`build_dimensions/validate_dimensions/build_fact` → `reconcile` →
+`silver_input/publish_gold/run_phase3` → `load_gold/select_population/query_metrics`
+→ sáu SQL files → verification harness. Helpers được gọi lại từ phase 1–2 gồm
+`atomic_json`, `start_attempt`, `file_sha256`, `assert_unique`, `assert_same_sales`,
+`configure_session`, `local_session` và `write_tables`.
+
+Các study examples là synthetic fixtures: checker so source/SQL excerpts và local
+links, rồi chạy marked examples và reference exercises. Kiểm chứng học liệu không
+tự tạo một lần chạy mới của pipeline gate. Cách chạy local docs:
+
+```powershell
+uv run python docs/private/phase3/build_function_guide.py
+uv run python docs/private/_authoring/expand_sources.py
+uv run python docs/private/check_curriculum.py
+uv run --extra silver python docs/private/check_curriculum.py --spark
+```
+
+Chỉ refresh excerpts sau khi review lại giải thích nếu source thay đổi. Runtime
+Windows/container dùng cùng mounts trong mục Run bên dưới.
+
 ## Input and population
 
 `config/phase3.json` selects exactly one Silver `completion.json`. The loader
