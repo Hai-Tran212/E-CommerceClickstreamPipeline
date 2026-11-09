@@ -4,7 +4,7 @@ import json
 import os
 import re
 from datetime import UTC, datetime
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -162,7 +162,10 @@ def verify_window(path):
     cursor = summary["cursor_before"]
     total = 0
     for name in summary["manifests"]:
-        target = (path.parent / name).resolve()
+        # Completion records can be transported from Windows to a Linux mount.
+        # Interpret both slash spellings while retaining the containment check.
+        relative = Path(*PureWindowsPath(name).parts)
+        target = (path.parent / relative).resolve()
         if not target.is_relative_to(path.parent.resolve()):
             raise ValueError("Window manifest references an external path")
         manifest = verify_manifest(target)

@@ -20,6 +20,8 @@ data/
 /docs/phase_0_*.json
 /docs/phase_1_*.md
 /docs/phase_1_*.json
+/docs/private/
+/docs/phase_2_*.json
 
 # Standalone learning exercises (not imported by the project)
 /scripts/phase1/example.py
