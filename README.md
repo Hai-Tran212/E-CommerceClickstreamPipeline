@@ -1,5 +1,15 @@
 # Ecommerce data engineering lab
 
+Phase 4 coordinates the existing acquisition/Silver/Gold code through a fixed
+local DAG with independent arrival expectations, quality/reconciliation gates,
+inspectable retries and a consumer publication pointer. A real Compose API/worker,
+one-shot scheduled execution and isolated historical backfill are included.
+Start with the [Phase 4 run guide](docs/phase4_architecture.md) and
+[measured gate and recovery runbook](docs/phase4_gate.md).
+Vietnamese learning docs are at `docs/private/phase4/README.md`: six lessons with
+paired solutions, a full function reference and eight runnable exercises. Like
+the earlier private curricula, they remain local and Git-ignored.
+
 Phase 3 adds a Gold sales star with four dimensions, real Unknown members,
 per-join conservation checks, scoped Silver/Gold reconciliation and gated immutable
 Delta releases. Its SQL queries implement documented metrics and monthly article
@@ -11,7 +21,7 @@ Measured acceptance results are in [the Phase 3 gate](docs/phase3_gate.md).
 Phase 2 adds typed PySpark/Delta Silver releases, identity-aware deduplication,
 quarantine, exact lookup joins, quality metrics and a safe incremental event ledger.
 See [Phase 2 setup, flow and verification](docs/phase2_architecture.md) and
-[quality rules](docs/dq_rules.md). Private Vietnamese study notes for phases 0–3
+[quality rules](docs/dq_rules.md). Private Vietnamese study notes for phases 0–4
 start at `docs/private/README.md`. Each phase's README includes reading order,
 interview priorities and practice commands. These notes remain local and Git-ignored.
 Phase 3 starts at `docs/private/phase3/README.md`, with seven lessons and paired
