@@ -35,13 +35,16 @@ SOURCES = {
 }
 
 
-def read_page(conn, source, last_key, window_end, page_size):
+def read_page(conn, source, last_key, window_end, page_size, window_start=None):
     if page_size <= 0:
         raise ValueError("page_size must be positive")
     spec = SOURCES[source]
     # Interpolation uses this module's allowlist, never CLI/user SQL identifiers.
     query = f"SELECT {spec['columns']} FROM {spec['table']} WHERE {spec['time']} <= %s"
     values = [window_end]
+    if window_start is not None:
+        query += f" AND {spec['time']} > %s"
+        values.append(window_start)
     if last_key is not None:
         query += f" AND ({spec['time']}, {spec['id']}) > (%s, %s)"
         values.extend((aware_time(last_key[0]), last_key[1]))
@@ -63,8 +66,12 @@ def extract_postgres(
     state_root,
     run_id,
     fail_at=None,
+    window_start=None,
 ):
     upper = aware_time(window_end)
+    lower = aware_time(window_start) if window_start is not None else None
+    if lower is not None and lower >= upper:
+        raise ValueError("window_start must precede window_end")
     if source not in SOURCES or page_size <= 0:
         raise ValueError("Unknown source or nonpositive page_size")
     checkpoint_path = Path(state_root) / f"{source}.json"
@@ -101,6 +108,8 @@ def extract_postgres(
         "page_size": page_size,
         "cursor_before": initial_cursor,
     }
+    if lower is not None:
+        plan["window_start"] = lower.isoformat()
     attempt_dir, attempt = start_attempt(root, source, run_id, plan)
     # A completed old run must not be resumed using progress from a newer window.
     completion = run_root / "completion.json"
@@ -112,7 +121,7 @@ def extract_postgres(
         )
     number = 0
     while True:
-        page = read_page(conn, source, cursor, upper, page_size)
+        page = read_page(conn, source, cursor, upper, page_size, lower)
         if not page:
             break
         number += 1
