@@ -21,6 +21,9 @@ data/
 /docs/phase_1_*.md
 /docs/phase_1_*.json
 /docs/private/
+# Local curriculum snapshots for the learning website (same privacy as originals)
+/docs/learning_website/content/
+/docs/learning_website/references/
 /docs/phase_2_*.json
 
 # Standalone learning exercises (not imported by the project)
