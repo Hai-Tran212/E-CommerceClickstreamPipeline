@@ -1,7 +1,7 @@
 """Arrival expectations are independent of the API's final-page token."""
 
 from datetime import UTC, datetime
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from scripts.phase1.checksum_practice import file_sha256
 from src.ingestion.bronze import load_json, verify_window
@@ -22,11 +22,12 @@ def input_gate(settings, windows):
             if source == "articles"
             else settings.source_version
         )
-        for report in reports:
+        for index, report in enumerate(reports):
             if report["source"] != source or report["source_version"] != version:
                 raise ValueError(f"Wrong {source} source/version")
             if (
                 source != "articles"
+                and (settings.mode == "live" or index == len(reports) - 1)
                 and aware_time(report["window_end"]) > settings.window_end
             ):
                 raise ValueError(f"{source} exceeds requested availability window")
@@ -44,12 +45,22 @@ def input_gate(settings, windows):
             if (aware_time(actual_start) if actual_start else None) != expected_start:
                 raise ValueError("Wrong historical lower boundary")
         if current["row_count"] != settings.expected_rows[source]:
-            raise ValueError(f"Incomplete {source}: expected arrival count differs")
+            raise ValueError(
+                f"Incomplete {source}: observed {current['row_count']}; "
+                f"expected {settings.expected_rows[source]}"
+            )
+        acquired = [
+            load_json(Path(paths[-1]).parent / Path(*PureWindowsPath(name).parts))[
+                "completed_at"
+            ]
+            for name in current["manifests"]
+        ]
         evidence[source] = {
             "source_version": version,
             "arrived_rows": current["row_count"],
             "expected_rows": settings.expected_rows[source],
             "pages": len(current["manifests"]),
+            "last_page_acquired_at": max(acquired) if acquired else None,
             "cursor_before": current["cursor_before"],
             "cursor_after": current["cursor_after"],
             "completions": [

@@ -154,7 +154,7 @@ def run_workflow(settings, spark=None, fail_at=None, http=None):
                     {
                         "requests": client.attempt_log,
                         "retry_count": sum(
-                            row["status"] != 200 for row in client.attempt_log
+                            row["status"] != 200 for row in client.attempt_log[:-1]
                         ),
                     },
                 )
@@ -168,13 +168,14 @@ def run_workflow(settings, spark=None, fail_at=None, http=None):
         from src.silver.pipeline import run_phase2
         from src.silver.runtime import local_session
 
-        if spark is None:
-            spark = local_session()
-            owned_spark = True
-        silver = task(
-            "silver",
-            lambda: run_phase2(spark, {"windows": windows}, output, settings.run_id),
-        )
+        def silver_task():
+            nonlocal spark, owned_spark
+            if spark is None:
+                spark = local_session()
+                owned_spark = True
+            return run_phase2(spark, {"windows": windows}, output, settings.run_id)
+
+        silver = task("silver", silver_task)
         quality = task(
             "quality_gate",
             lambda: quality_gate(silver, settings.max_quarantine_fraction),
