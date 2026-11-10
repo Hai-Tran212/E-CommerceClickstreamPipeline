@@ -1,0 +1,3359 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-11-10",
+  "tag_policy": "Local learning taxonomy, not official LeetCode/company tags.",
+  "source_policy": "Titles, IDs, difficulty and direct links only; no copied statements, editorials or LeetCode hidden tests.",
+  "theory": {
+    "F00": {
+      "title": "Bit và binary",
+      "path": "theory/F00_binary.md",
+      "prerequisites": []
+    },
+    "F01": {
+      "title": "Values, references, numeric representation",
+      "path": "theory/F01_values_memory.md",
+      "prerequisites": [
+        "F00"
+      ]
+    },
+    "F04": {
+      "title": "Python execution basics",
+      "path": "theory/F04_python_basics.md",
+      "prerequisites": [
+        "F01"
+      ]
+    },
+    "F02": {
+      "title": "Correctness, invariant và cost",
+      "path": "theory/F02_correctness_cost.md",
+      "prerequisites": [
+        "F04"
+      ]
+    },
+    "F03": {
+      "title": "Relational model, bag và NULL",
+      "path": "theory/F03_relational_model.md",
+      "prerequisites": [
+        "F02"
+      ]
+    },
+    "P01": {
+      "title": "Arrays, hashing, counting",
+      "path": "theory/P01_arrays_hashing.md",
+      "prerequisites": [
+        "F02"
+      ]
+    },
+    "P02": {
+      "title": "Two pointers và sorting",
+      "path": "theory/P02_two_pointers.md",
+      "prerequisites": [
+        "P01"
+      ]
+    },
+    "P03": {
+      "title": "Sliding window và prefix sums",
+      "path": "theory/P03_windows_prefix.md",
+      "prerequisites": [
+        "P01",
+        "P02"
+      ]
+    },
+    "P04": {
+      "title": "Binary search",
+      "path": "theory/P04_binary_search.md",
+      "prerequisites": [
+        "P02"
+      ]
+    },
+    "P05": {
+      "title": "Stack, queue, monotonic stack",
+      "path": "theory/P05_stack_queue.md",
+      "prerequisites": [
+        "P01"
+      ]
+    },
+    "P06": {
+      "title": "Linked lists",
+      "path": "theory/P06_linked_lists.md",
+      "prerequisites": [
+        "P02",
+        "P05"
+      ]
+    },
+    "P07": {
+      "title": "Trees, BST, DFS/BFS",
+      "path": "theory/P07_trees.md",
+      "prerequisites": [
+        "P05",
+        "P06"
+      ]
+    },
+    "P08": {
+      "title": "Heap, top-k và streaming",
+      "path": "theory/P08_heap_topk.md",
+      "prerequisites": [
+        "P01",
+        "P07"
+      ]
+    },
+    "P09": {
+      "title": "Intervals và greedy",
+      "path": "theory/P09_intervals_greedy.md",
+      "prerequisites": [
+        "P02",
+        "P04"
+      ]
+    },
+    "P10": {
+      "title": "Backtracking",
+      "path": "theory/P10_backtracking.md",
+      "prerequisites": [
+        "P07"
+      ]
+    },
+    "P11": {
+      "title": "Dynamic programming",
+      "path": "theory/P11_dynamic_programming.md",
+      "prerequisites": [
+        "P10"
+      ]
+    },
+    "P12": {
+      "title": "Graph traversal",
+      "path": "theory/P12_graph_traversal.md",
+      "prerequisites": [
+        "P05",
+        "P07"
+      ]
+    },
+    "P13": {
+      "title": "Topological order, DSU, Dijkstra",
+      "path": "theory/P13_graph_order_paths.md",
+      "prerequisites": [
+        "P08",
+        "P12"
+      ]
+    },
+    "P14": {
+      "title": "Bits, math và trie",
+      "path": "theory/P14_bits_math_trie.md",
+      "prerequisites": [
+        "F00",
+        "P01",
+        "P07",
+        "P11"
+      ]
+    },
+    "S01": {
+      "title": "SELECT, logic, NULL, CASE",
+      "path": "theory/S01_select_null.md",
+      "prerequisites": [
+        "F03"
+      ]
+    },
+    "S02": {
+      "title": "Aggregation và denominator",
+      "path": "theory/S02_aggregation.md",
+      "prerequisites": [
+        "S01"
+      ]
+    },
+    "S03": {
+      "title": "JOIN cardinality và anti join",
+      "path": "theory/S03_joins.md",
+      "prerequisites": [
+        "S01",
+        "S02"
+      ]
+    },
+    "S04": {
+      "title": "CTE, subqueries và ranking",
+      "path": "theory/S04_ranking_cte.md",
+      "prerequisites": [
+        "S02",
+        "S03"
+      ]
+    },
+    "S05": {
+      "title": "Window frames và time",
+      "path": "theory/S05_window_frames_time.md",
+      "prerequisites": [
+        "S04"
+      ]
+    },
+    "S06": {
+      "title": "Sets, strings, dialects",
+      "path": "theory/S06_sets_strings_dialects.md",
+      "prerequisites": [
+        "S05"
+      ]
+    },
+    "S07": {
+      "title": "Indexes, query plans, writes",
+      "path": "theory/S07_indexes_transactions.md",
+      "prerequisites": [
+        "S03",
+        "S04"
+      ]
+    },
+    "P15": {
+      "title": "Sorting, stability và divide-and-conquer",
+      "path": "theory/P15_sorting.md",
+      "prerequisites": [
+        "F02",
+        "P02"
+      ]
+    }
+  },
+  "tags": {
+    "binary": {
+      "theory_ids": [
+        "F00"
+      ]
+    },
+    "references": {
+      "theory_ids": [
+        "F01"
+      ]
+    },
+    "mutability": {
+      "theory_ids": [
+        "F01"
+      ]
+    },
+    "decimal": {
+      "theory_ids": [
+        "F01"
+      ]
+    },
+    "invariant": {
+      "theory_ids": [
+        "F02"
+      ]
+    },
+    "complexity": {
+      "theory_ids": [
+        "F02"
+      ]
+    },
+    "keys": {
+      "theory_ids": [
+        "F03"
+      ]
+    },
+    "duplicates": {
+      "theory_ids": [
+        "F03"
+      ]
+    },
+    "array": {
+      "theory_ids": [
+        "P01"
+      ]
+    },
+    "hash-map": {
+      "theory_ids": [
+        "P01"
+      ]
+    },
+    "hash-set": {
+      "theory_ids": [
+        "P01"
+      ]
+    },
+    "counting": {
+      "theory_ids": [
+        "P01"
+      ]
+    },
+    "two-pointers": {
+      "theory_ids": [
+        "P02"
+      ]
+    },
+    "sorting": {
+      "theory_ids": [
+        "P02",
+        "P15"
+      ]
+    },
+    "sliding-window": {
+      "theory_ids": [
+        "P03"
+      ]
+    },
+    "prefix-sum": {
+      "theory_ids": [
+        "P03"
+      ]
+    },
+    "binary-search": {
+      "theory_ids": [
+        "P04"
+      ]
+    },
+    "monotone-predicate": {
+      "theory_ids": [
+        "P04"
+      ]
+    },
+    "stack": {
+      "theory_ids": [
+        "P05"
+      ]
+    },
+    "queue": {
+      "theory_ids": [
+        "P05"
+      ]
+    },
+    "monotonic-stack": {
+      "theory_ids": [
+        "P05"
+      ]
+    },
+    "linked-list": {
+      "theory_ids": [
+        "P06"
+      ]
+    },
+    "pointers": {
+      "theory_ids": [
+        "P06"
+      ]
+    },
+    "fast-slow-pointers": {
+      "theory_ids": [
+        "P06"
+      ]
+    },
+    "tree": {
+      "theory_ids": [
+        "P07"
+      ]
+    },
+    "bst": {
+      "theory_ids": [
+        "P07"
+      ]
+    },
+    "dfs": {
+      "theory_ids": [
+        "P07"
+      ]
+    },
+    "bfs": {
+      "theory_ids": [
+        "P07"
+      ]
+    },
+    "recursion": {
+      "theory_ids": [
+        "P07"
+      ]
+    },
+    "divide-and-conquer": {
+      "theory_ids": [
+        "P07",
+        "P08",
+        "P14",
+        "P15"
+      ]
+    },
+    "heap": {
+      "theory_ids": [
+        "P08"
+      ]
+    },
+    "top-k": {
+      "theory_ids": [
+        "P08"
+      ]
+    },
+    "stream": {
+      "theory_ids": [
+        "P08"
+      ]
+    },
+    "quickselect": {
+      "theory_ids": [
+        "P08"
+      ]
+    },
+    "intervals": {
+      "theory_ids": [
+        "P09"
+      ]
+    },
+    "greedy": {
+      "theory_ids": [
+        "P09"
+      ]
+    },
+    "backtracking": {
+      "theory_ids": [
+        "P10"
+      ]
+    },
+    "dp": {
+      "theory_ids": [
+        "P11"
+      ]
+    },
+    "memoization": {
+      "theory_ids": [
+        "P11"
+      ]
+    },
+    "knapsack": {
+      "theory_ids": [
+        "P11"
+      ]
+    },
+    "unbounded-knapsack": {
+      "theory_ids": [
+        "P11"
+      ]
+    },
+    "kadane": {
+      "theory_ids": [
+        "P11"
+      ]
+    },
+    "matrix": {
+      "theory_ids": [
+        "P11",
+        "P12"
+      ]
+    },
+    "graph": {
+      "theory_ids": [
+        "P12"
+      ]
+    },
+    "multi-source-bfs": {
+      "theory_ids": [
+        "P12"
+      ]
+    },
+    "topological-sort": {
+      "theory_ids": [
+        "P13"
+      ]
+    },
+    "cycle-detection": {
+      "theory_ids": [
+        "P13"
+      ]
+    },
+    "union-find": {
+      "theory_ids": [
+        "P13"
+      ]
+    },
+    "dijkstra": {
+      "theory_ids": [
+        "P13"
+      ]
+    },
+    "shortest-path": {
+      "theory_ids": [
+        "P13"
+      ]
+    },
+    "bit-manipulation": {
+      "theory_ids": [
+        "P14"
+      ]
+    },
+    "math": {
+      "theory_ids": [
+        "P14"
+      ]
+    },
+    "trie": {
+      "theory_ids": [
+        "P14"
+      ]
+    },
+    "simulation": {
+      "theory_ids": [
+        "P14"
+      ]
+    },
+    "design": {
+      "theory_ids": [
+        "P05",
+        "P08",
+        "P14"
+      ]
+    },
+    "select": {
+      "theory_ids": [
+        "S01"
+      ]
+    },
+    "where": {
+      "theory_ids": [
+        "S01"
+      ]
+    },
+    "boolean-logic": {
+      "theory_ids": [
+        "S01"
+      ]
+    },
+    "three-valued-logic": {
+      "theory_ids": [
+        "S01"
+      ]
+    },
+    "null": {
+      "theory_ids": [
+        "S01"
+      ]
+    },
+    "distinct": {
+      "theory_ids": [
+        "S01"
+      ]
+    },
+    "case": {
+      "theory_ids": [
+        "S01"
+      ]
+    },
+    "group-by": {
+      "theory_ids": [
+        "S02"
+      ]
+    },
+    "having": {
+      "theory_ids": [
+        "S02"
+      ]
+    },
+    "count": {
+      "theory_ids": [
+        "S02"
+      ]
+    },
+    "count-distinct": {
+      "theory_ids": [
+        "S02"
+      ]
+    },
+    "avg": {
+      "theory_ids": [
+        "S02"
+      ]
+    },
+    "conditional-aggregation": {
+      "theory_ids": [
+        "S02"
+      ]
+    },
+    "division": {
+      "theory_ids": [
+        "S02"
+      ]
+    },
+    "weighted-average": {
+      "theory_ids": [
+        "S02"
+      ]
+    },
+    "inner-join": {
+      "theory_ids": [
+        "S03"
+      ]
+    },
+    "left-join": {
+      "theory_ids": [
+        "S03"
+      ]
+    },
+    "self-join": {
+      "theory_ids": [
+        "S03"
+      ]
+    },
+    "cross-join": {
+      "theory_ids": [
+        "S03"
+      ]
+    },
+    "anti-join": {
+      "theory_ids": [
+        "S03"
+      ]
+    },
+    "not-exists": {
+      "theory_ids": [
+        "S03"
+      ]
+    },
+    "grain": {
+      "theory_ids": [
+        "S03"
+      ]
+    },
+    "range-join": {
+      "theory_ids": [
+        "S03"
+      ]
+    },
+    "cte": {
+      "theory_ids": [
+        "S04"
+      ]
+    },
+    "subquery": {
+      "theory_ids": [
+        "S04"
+      ]
+    },
+    "scalar-subquery": {
+      "theory_ids": [
+        "S04"
+      ]
+    },
+    "row-number": {
+      "theory_ids": [
+        "S04"
+      ]
+    },
+    "rank": {
+      "theory_ids": [
+        "S04"
+      ]
+    },
+    "dense-rank": {
+      "theory_ids": [
+        "S04"
+      ]
+    },
+    "top-n-per-group": {
+      "theory_ids": [
+        "S04"
+      ]
+    },
+    "window-function": {
+      "theory_ids": [
+        "S04"
+      ]
+    },
+    "window-aggregate": {
+      "theory_ids": [
+        "S04"
+      ]
+    },
+    "ranking": {
+      "theory_ids": [
+        "S04"
+      ]
+    },
+    "relational-division": {
+      "theory_ids": [
+        "S04"
+      ]
+    },
+    "first-row-per-group": {
+      "theory_ids": [
+        "S04"
+      ]
+    },
+    "window-frame": {
+      "theory_ids": [
+        "S05"
+      ]
+    },
+    "running-total": {
+      "theory_ids": [
+        "S05"
+      ]
+    },
+    "moving-average": {
+      "theory_ids": [
+        "S05"
+      ]
+    },
+    "lag": {
+      "theory_ids": [
+        "S05"
+      ]
+    },
+    "lead": {
+      "theory_ids": [
+        "S05"
+      ]
+    },
+    "date": {
+      "theory_ids": [
+        "S05"
+      ]
+    },
+    "retention": {
+      "theory_ids": [
+        "S05"
+      ]
+    },
+    "as-of": {
+      "theory_ids": [
+        "S05"
+      ]
+    },
+    "gaps-and-islands": {
+      "theory_ids": [
+        "S05"
+      ]
+    },
+    "union": {
+      "theory_ids": [
+        "S06"
+      ]
+    },
+    "union-all": {
+      "theory_ids": [
+        "S06"
+      ]
+    },
+    "string": {
+      "theory_ids": [
+        "P01",
+        "S06"
+      ]
+    },
+    "string-aggregation": {
+      "theory_ids": [
+        "S06"
+      ]
+    },
+    "pattern-matching": {
+      "theory_ids": [
+        "S06"
+      ]
+    },
+    "regex": {
+      "theory_ids": [
+        "S06"
+      ]
+    },
+    "order-by": {
+      "theory_ids": [
+        "S01",
+        "S06"
+      ]
+    },
+    "limit": {
+      "theory_ids": [
+        "S06"
+      ]
+    },
+    "indexes": {
+      "theory_ids": [
+        "S07"
+      ]
+    },
+    "query-plan": {
+      "theory_ids": [
+        "S07"
+      ]
+    },
+    "transactions": {
+      "theory_ids": [
+        "S07"
+      ]
+    },
+    "deduplication": {
+      "theory_ids": [
+        "S07"
+      ]
+    },
+    "delete": {
+      "theory_ids": [
+        "S07"
+      ]
+    },
+    "join": {
+      "theory_ids": [
+        "S03"
+      ]
+    },
+    "bucket-sort": {
+      "theory_ids": [
+        "P15"
+      ]
+    },
+    "three-way-partition": {
+      "theory_ids": [
+        "P15"
+      ]
+    }
+  },
+  "problems": [
+    {
+      "id": 1,
+      "title": "Two Sum",
+      "url": "https://leetcode.com/problems/two-sum/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "array",
+        "hash-map"
+      ],
+      "theory_id": "P01",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 217,
+      "title": "Contains Duplicate",
+      "url": "https://leetcode.com/problems/contains-duplicate/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "array",
+        "hash-set"
+      ],
+      "theory_id": "P01",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 242,
+      "title": "Valid Anagram",
+      "url": "https://leetcode.com/problems/valid-anagram/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "hash-map",
+        "string",
+        "counting"
+      ],
+      "theory_id": "P01",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 49,
+      "title": "Group Anagrams",
+      "url": "https://leetcode.com/problems/group-anagrams/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "hash-map",
+        "string",
+        "sorting"
+      ],
+      "theory_id": "P01",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 347,
+      "title": "Top K Frequent Elements",
+      "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "hash-map",
+        "heap",
+        "top-k",
+        "bucket-sort"
+      ],
+      "theory_id": "P08",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 238,
+      "title": "Product of Array Except Self",
+      "url": "https://leetcode.com/problems/product-of-array-except-self/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "array",
+        "prefix-sum"
+      ],
+      "theory_id": "P03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 128,
+      "title": "Longest Consecutive Sequence",
+      "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "hash-set",
+        "array"
+      ],
+      "theory_id": "P01",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 125,
+      "title": "Valid Palindrome",
+      "url": "https://leetcode.com/problems/valid-palindrome/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "string",
+        "two-pointers"
+      ],
+      "theory_id": "P02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 167,
+      "title": "Two Sum II - Input Array Is Sorted",
+      "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "array",
+        "two-pointers"
+      ],
+      "theory_id": "P02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 15,
+      "title": "3Sum",
+      "url": "https://leetcode.com/problems/3sum/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "sorting",
+        "two-pointers"
+      ],
+      "theory_id": "P02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 11,
+      "title": "Container With Most Water",
+      "url": "https://leetcode.com/problems/container-with-most-water/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "two-pointers",
+        "greedy"
+      ],
+      "theory_id": "P02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 42,
+      "title": "Trapping Rain Water",
+      "url": "https://leetcode.com/problems/trapping-rain-water/",
+      "track": "python",
+      "difficulty": "Hard",
+      "tier": "stretch",
+      "tags": [
+        "two-pointers",
+        "monotonic-stack"
+      ],
+      "theory_id": "P05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 121,
+      "title": "Best Time to Buy and Sell Stock",
+      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "array",
+        "greedy"
+      ],
+      "theory_id": "P09",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "string",
+        "sliding-window",
+        "hash-map"
+      ],
+      "theory_id": "P03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 424,
+      "title": "Longest Repeating Character Replacement",
+      "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "string",
+        "sliding-window",
+        "counting"
+      ],
+      "theory_id": "P03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 567,
+      "title": "Permutation in String",
+      "url": "https://leetcode.com/problems/permutation-in-string/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "string",
+        "sliding-window",
+        "counting"
+      ],
+      "theory_id": "P03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 76,
+      "title": "Minimum Window Substring",
+      "url": "https://leetcode.com/problems/minimum-window-substring/",
+      "track": "python",
+      "difficulty": "Hard",
+      "tier": "stretch",
+      "tags": [
+        "string",
+        "sliding-window",
+        "hash-map"
+      ],
+      "theory_id": "P03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 643,
+      "title": "Maximum Average Subarray I",
+      "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "array",
+        "sliding-window"
+      ],
+      "theory_id": "P03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 560,
+      "title": "Subarray Sum Equals K",
+      "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "array",
+        "prefix-sum",
+        "hash-map"
+      ],
+      "theory_id": "P03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 724,
+      "title": "Find Pivot Index",
+      "url": "https://leetcode.com/problems/find-pivot-index/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "array",
+        "prefix-sum"
+      ],
+      "theory_id": "P03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 20,
+      "title": "Valid Parentheses",
+      "url": "https://leetcode.com/problems/valid-parentheses/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "string",
+        "stack"
+      ],
+      "theory_id": "P05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 155,
+      "title": "Min Stack",
+      "url": "https://leetcode.com/problems/min-stack/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "stack",
+        "design"
+      ],
+      "theory_id": "P05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 150,
+      "title": "Evaluate Reverse Polish Notation",
+      "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "stack",
+        "math"
+      ],
+      "theory_id": "P05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 739,
+      "title": "Daily Temperatures",
+      "url": "https://leetcode.com/problems/daily-temperatures/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "stack",
+        "monotonic-stack"
+      ],
+      "theory_id": "P05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 84,
+      "title": "Largest Rectangle in Histogram",
+      "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+      "track": "python",
+      "difficulty": "Hard",
+      "tier": "stretch",
+      "tags": [
+        "stack",
+        "monotonic-stack"
+      ],
+      "theory_id": "P05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 704,
+      "title": "Binary Search",
+      "url": "https://leetcode.com/problems/binary-search/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "array",
+        "binary-search"
+      ],
+      "theory_id": "P04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 35,
+      "title": "Search Insert Position",
+      "url": "https://leetcode.com/problems/search-insert-position/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "array",
+        "binary-search"
+      ],
+      "theory_id": "P04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 74,
+      "title": "Search a 2D Matrix",
+      "url": "https://leetcode.com/problems/search-a-2d-matrix/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "matrix",
+        "binary-search"
+      ],
+      "theory_id": "P04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 153,
+      "title": "Find Minimum in Rotated Sorted Array",
+      "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "array",
+        "binary-search"
+      ],
+      "theory_id": "P04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 33,
+      "title": "Search in Rotated Sorted Array",
+      "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "array",
+        "binary-search"
+      ],
+      "theory_id": "P04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 875,
+      "title": "Koko Eating Bananas",
+      "url": "https://leetcode.com/problems/koko-eating-bananas/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "binary-search",
+        "monotone-predicate"
+      ],
+      "theory_id": "P04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 206,
+      "title": "Reverse Linked List",
+      "url": "https://leetcode.com/problems/reverse-linked-list/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "linked-list",
+        "pointers"
+      ],
+      "theory_id": "P06",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 21,
+      "title": "Merge Two Sorted Lists",
+      "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "linked-list",
+        "two-pointers"
+      ],
+      "theory_id": "P06",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 141,
+      "title": "Linked List Cycle",
+      "url": "https://leetcode.com/problems/linked-list-cycle/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "linked-list",
+        "fast-slow-pointers"
+      ],
+      "theory_id": "P06",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 19,
+      "title": "Remove Nth Node From End of List",
+      "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "linked-list",
+        "two-pointers"
+      ],
+      "theory_id": "P06",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 23,
+      "title": "Merge k Sorted Lists",
+      "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+      "track": "python",
+      "difficulty": "Hard",
+      "tier": "stretch",
+      "tags": [
+        "linked-list",
+        "heap",
+        "divide-and-conquer"
+      ],
+      "theory_id": "P08",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 104,
+      "title": "Maximum Depth of Binary Tree",
+      "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "tree",
+        "dfs",
+        "recursion"
+      ],
+      "theory_id": "P07",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 226,
+      "title": "Invert Binary Tree",
+      "url": "https://leetcode.com/problems/invert-binary-tree/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "tree",
+        "dfs",
+        "recursion"
+      ],
+      "theory_id": "P07",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 543,
+      "title": "Diameter of Binary Tree",
+      "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "tree",
+        "dfs",
+        "recursion"
+      ],
+      "theory_id": "P07",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 102,
+      "title": "Binary Tree Level Order Traversal",
+      "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "tree",
+        "bfs",
+        "queue"
+      ],
+      "theory_id": "P07",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 98,
+      "title": "Validate Binary Search Tree",
+      "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "tree",
+        "bst",
+        "dfs"
+      ],
+      "theory_id": "P07",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 230,
+      "title": "Kth Smallest Element in a BST",
+      "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "tree",
+        "bst",
+        "dfs"
+      ],
+      "theory_id": "P07",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 235,
+      "title": "Lowest Common Ancestor of a Binary Search Tree",
+      "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "tree",
+        "bst"
+      ],
+      "theory_id": "P07",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 199,
+      "title": "Binary Tree Right Side View",
+      "url": "https://leetcode.com/problems/binary-tree-right-side-view/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "tree",
+        "bfs",
+        "dfs"
+      ],
+      "theory_id": "P07",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 105,
+      "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+      "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "tree",
+        "recursion",
+        "divide-and-conquer"
+      ],
+      "theory_id": "P07",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 215,
+      "title": "Kth Largest Element in an Array",
+      "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "array",
+        "heap",
+        "quickselect"
+      ],
+      "theory_id": "P08",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 703,
+      "title": "Kth Largest Element in a Stream",
+      "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "heap",
+        "stream",
+        "design"
+      ],
+      "theory_id": "P08",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 973,
+      "title": "K Closest Points to Origin",
+      "url": "https://leetcode.com/problems/k-closest-points-to-origin/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "heap",
+        "sorting",
+        "top-k"
+      ],
+      "theory_id": "P08",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 295,
+      "title": "Find Median from Data Stream",
+      "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+      "track": "python",
+      "difficulty": "Hard",
+      "tier": "stretch",
+      "tags": [
+        "heap",
+        "stream",
+        "design"
+      ],
+      "theory_id": "P08",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 56,
+      "title": "Merge Intervals",
+      "url": "https://leetcode.com/problems/merge-intervals/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "intervals",
+        "sorting"
+      ],
+      "theory_id": "P09",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 57,
+      "title": "Insert Interval",
+      "url": "https://leetcode.com/problems/insert-interval/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "intervals",
+        "array"
+      ],
+      "theory_id": "P09",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 435,
+      "title": "Non-overlapping Intervals",
+      "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "intervals",
+        "greedy",
+        "sorting"
+      ],
+      "theory_id": "P09",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 452,
+      "title": "Minimum Number of Arrows to Burst Balloons",
+      "url": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "intervals",
+        "greedy",
+        "sorting"
+      ],
+      "theory_id": "P09",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 55,
+      "title": "Jump Game",
+      "url": "https://leetcode.com/problems/jump-game/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "array",
+        "greedy"
+      ],
+      "theory_id": "P09",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 45,
+      "title": "Jump Game II",
+      "url": "https://leetcode.com/problems/jump-game-ii/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "array",
+        "greedy"
+      ],
+      "theory_id": "P09",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 53,
+      "title": "Maximum Subarray",
+      "url": "https://leetcode.com/problems/maximum-subarray/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "array",
+        "kadane",
+        "dp"
+      ],
+      "theory_id": "P11",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 78,
+      "title": "Subsets",
+      "url": "https://leetcode.com/problems/subsets/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "backtracking",
+        "array"
+      ],
+      "theory_id": "P10",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 46,
+      "title": "Permutations",
+      "url": "https://leetcode.com/problems/permutations/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "backtracking",
+        "array"
+      ],
+      "theory_id": "P10",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 39,
+      "title": "Combination Sum",
+      "url": "https://leetcode.com/problems/combination-sum/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "backtracking",
+        "array"
+      ],
+      "theory_id": "P10",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 79,
+      "title": "Word Search",
+      "url": "https://leetcode.com/problems/word-search/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "backtracking",
+        "matrix",
+        "dfs"
+      ],
+      "theory_id": "P10",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 70,
+      "title": "Climbing Stairs",
+      "url": "https://leetcode.com/problems/climbing-stairs/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "dp",
+        "memoization"
+      ],
+      "theory_id": "P11",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 198,
+      "title": "House Robber",
+      "url": "https://leetcode.com/problems/house-robber/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "dp",
+        "array"
+      ],
+      "theory_id": "P11",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 322,
+      "title": "Coin Change",
+      "url": "https://leetcode.com/problems/coin-change/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "dp",
+        "unbounded-knapsack"
+      ],
+      "theory_id": "P11",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 300,
+      "title": "Longest Increasing Subsequence",
+      "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "dp",
+        "binary-search"
+      ],
+      "theory_id": "P11",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1143,
+      "title": "Longest Common Subsequence",
+      "url": "https://leetcode.com/problems/longest-common-subsequence/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "dp",
+        "string",
+        "matrix"
+      ],
+      "theory_id": "P11",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 416,
+      "title": "Partition Equal Subset Sum",
+      "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "dp",
+        "knapsack"
+      ],
+      "theory_id": "P11",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 62,
+      "title": "Unique Paths",
+      "url": "https://leetcode.com/problems/unique-paths/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "dp",
+        "matrix"
+      ],
+      "theory_id": "P11",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 200,
+      "title": "Number of Islands",
+      "url": "https://leetcode.com/problems/number-of-islands/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "graph",
+        "matrix",
+        "dfs",
+        "bfs"
+      ],
+      "theory_id": "P12",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 994,
+      "title": "Rotting Oranges",
+      "url": "https://leetcode.com/problems/rotting-oranges/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "graph",
+        "matrix",
+        "bfs",
+        "multi-source-bfs"
+      ],
+      "theory_id": "P12",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 133,
+      "title": "Clone Graph",
+      "url": "https://leetcode.com/problems/clone-graph/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "graph",
+        "dfs",
+        "bfs",
+        "hash-map"
+      ],
+      "theory_id": "P12",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 207,
+      "title": "Course Schedule",
+      "url": "https://leetcode.com/problems/course-schedule/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "graph",
+        "topological-sort",
+        "cycle-detection"
+      ],
+      "theory_id": "P13",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 210,
+      "title": "Course Schedule II",
+      "url": "https://leetcode.com/problems/course-schedule-ii/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "graph",
+        "topological-sort"
+      ],
+      "theory_id": "P13",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 684,
+      "title": "Redundant Connection",
+      "url": "https://leetcode.com/problems/redundant-connection/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "graph",
+        "union-find",
+        "cycle-detection"
+      ],
+      "theory_id": "P13",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 743,
+      "title": "Network Delay Time",
+      "url": "https://leetcode.com/problems/network-delay-time/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "graph",
+        "dijkstra",
+        "heap",
+        "shortest-path"
+      ],
+      "theory_id": "P13",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 208,
+      "title": "Implement Trie (Prefix Tree)",
+      "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "trie",
+        "string",
+        "design"
+      ],
+      "theory_id": "P14",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 211,
+      "title": "Design Add and Search Words Data Structure",
+      "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "trie",
+        "string",
+        "dfs",
+        "design"
+      ],
+      "theory_id": "P14",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 136,
+      "title": "Single Number",
+      "url": "https://leetcode.com/problems/single-number/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "bit-manipulation",
+        "array"
+      ],
+      "theory_id": "P14",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 191,
+      "title": "Number of 1 Bits",
+      "url": "https://leetcode.com/problems/number-of-1-bits/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "bit-manipulation"
+      ],
+      "theory_id": "P14",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 338,
+      "title": "Counting Bits",
+      "url": "https://leetcode.com/problems/counting-bits/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "bit-manipulation",
+        "dp"
+      ],
+      "theory_id": "P14",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 190,
+      "title": "Reverse Bits",
+      "url": "https://leetcode.com/problems/reverse-bits/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "extension",
+      "tags": [
+        "bit-manipulation"
+      ],
+      "theory_id": "P14",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 268,
+      "title": "Missing Number",
+      "url": "https://leetcode.com/problems/missing-number/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "math",
+        "bit-manipulation"
+      ],
+      "theory_id": "P14",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 67,
+      "title": "Add Binary",
+      "url": "https://leetcode.com/problems/add-binary/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "binary",
+        "string",
+        "simulation"
+      ],
+      "theory_id": "P14",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 50,
+      "title": "Pow(x, n)",
+      "url": "https://leetcode.com/problems/powx-n/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "math",
+        "divide-and-conquer",
+        "recursion"
+      ],
+      "theory_id": "P14",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 202,
+      "title": "Happy Number",
+      "url": "https://leetcode.com/problems/happy-number/",
+      "track": "python",
+      "difficulty": "Easy",
+      "tier": "extension",
+      "tags": [
+        "math",
+        "hash-set",
+        "fast-slow-pointers"
+      ],
+      "theory_id": "P14",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1757,
+      "title": "Recyclable and Low Fat Products",
+      "url": "https://leetcode.com/problems/recyclable-and-low-fat-products/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "select",
+        "where",
+        "boolean-logic"
+      ],
+      "theory_id": "S01",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 584,
+      "title": "Find Customer Referee",
+      "url": "https://leetcode.com/problems/find-customer-referee/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "where",
+        "null",
+        "three-valued-logic"
+      ],
+      "theory_id": "S01",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 595,
+      "title": "Big Countries",
+      "url": "https://leetcode.com/problems/big-countries/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "select",
+        "where",
+        "boolean-logic"
+      ],
+      "theory_id": "S01",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1148,
+      "title": "Article Views I",
+      "url": "https://leetcode.com/problems/article-views-i/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "distinct",
+        "where"
+      ],
+      "theory_id": "S01",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1683,
+      "title": "Invalid Tweets",
+      "url": "https://leetcode.com/problems/invalid-tweets/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "string",
+        "where"
+      ],
+      "theory_id": "S01",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1378,
+      "title": "Replace Employee ID With The Unique Identifier",
+      "url": "https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "left-join",
+        "null"
+      ],
+      "theory_id": "S03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1068,
+      "title": "Product Sales Analysis I",
+      "url": "https://leetcode.com/problems/product-sales-analysis-i/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "inner-join",
+        "grain"
+      ],
+      "theory_id": "S03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1581,
+      "title": "Customer Who Visited but Did Not Make Any Transactions",
+      "url": "https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "anti-join",
+        "group-by"
+      ],
+      "theory_id": "S03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 197,
+      "title": "Rising Temperature",
+      "url": "https://leetcode.com/problems/rising-temperature/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "self-join",
+        "date",
+        "lag"
+      ],
+      "theory_id": "S05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1661,
+      "title": "Average Time of Process per Machine",
+      "url": "https://leetcode.com/problems/average-time-of-process-per-machine/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "self-join",
+        "conditional-aggregation",
+        "avg"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 577,
+      "title": "Employee Bonus",
+      "url": "https://leetcode.com/problems/employee-bonus/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "left-join",
+        "null",
+        "where"
+      ],
+      "theory_id": "S03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1280,
+      "title": "Students and Examinations",
+      "url": "https://leetcode.com/problems/students-and-examinations/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "cross-join",
+        "left-join",
+        "count"
+      ],
+      "theory_id": "S03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 570,
+      "title": "Managers with at Least 5 Direct Reports",
+      "url": "https://leetcode.com/problems/managers-with-at-least-5-direct-reports/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "self-join",
+        "group-by",
+        "having"
+      ],
+      "theory_id": "S03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1934,
+      "title": "Confirmation Rate",
+      "url": "https://leetcode.com/problems/confirmation-rate/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "conditional-aggregation",
+        "left-join",
+        "division"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 620,
+      "title": "Not Boring Movies",
+      "url": "https://leetcode.com/problems/not-boring-movies/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "where",
+        "order-by",
+        "math"
+      ],
+      "theory_id": "S01",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1251,
+      "title": "Average Selling Price",
+      "url": "https://leetcode.com/problems/average-selling-price/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "range-join",
+        "weighted-average",
+        "division"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1075,
+      "title": "Project Employees I",
+      "url": "https://leetcode.com/problems/project-employees-i/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "inner-join",
+        "group-by",
+        "avg"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1633,
+      "title": "Percentage of Users Attended a Contest",
+      "url": "https://leetcode.com/problems/percentage-of-users-attended-a-contest/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "group-by",
+        "distinct",
+        "division"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1211,
+      "title": "Queries Quality and Percentage",
+      "url": "https://leetcode.com/problems/queries-quality-and-percentage/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "conditional-aggregation",
+        "avg",
+        "division"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1193,
+      "title": "Monthly Transactions I",
+      "url": "https://leetcode.com/problems/monthly-transactions-i/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "date",
+        "group-by",
+        "conditional-aggregation"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1174,
+      "title": "Immediate Food Delivery II",
+      "url": "https://leetcode.com/problems/immediate-food-delivery-ii/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "first-row-per-group",
+        "conditional-aggregation",
+        "cte"
+      ],
+      "theory_id": "S04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 550,
+      "title": "Game Play Analysis IV",
+      "url": "https://leetcode.com/problems/game-play-analysis-iv/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "retention",
+        "first-row-per-group",
+        "date",
+        "cte"
+      ],
+      "theory_id": "S05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 2356,
+      "title": "Number of Unique Subjects Taught by Each Teacher",
+      "url": "https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "count-distinct",
+        "group-by"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1141,
+      "title": "User Activity for the Past 30 Days I",
+      "url": "https://leetcode.com/problems/user-activity-for-the-past-30-days-i/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "date",
+        "distinct",
+        "group-by"
+      ],
+      "theory_id": "S05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1084,
+      "title": "Sales Analysis III",
+      "url": "https://leetcode.com/problems/sales-analysis-iii/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "group-by",
+        "having",
+        "date",
+        "conditional-aggregation"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 596,
+      "title": "Classes With at Least 5 Students",
+      "url": "https://leetcode.com/problems/classes-with-at-least-5-students/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "group-by",
+        "having"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1729,
+      "title": "Find Followers Count",
+      "url": "https://leetcode.com/problems/find-followers-count/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "group-by",
+        "count"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 619,
+      "title": "Biggest Single Number",
+      "url": "https://leetcode.com/problems/biggest-single-number/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "group-by",
+        "having",
+        "scalar-subquery",
+        "null"
+      ],
+      "theory_id": "S04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1045,
+      "title": "Customers Who Bought All Products",
+      "url": "https://leetcode.com/problems/customers-who-bought-all-products/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "relational-division",
+        "count-distinct",
+        "subquery"
+      ],
+      "theory_id": "S04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1731,
+      "title": "The Number of Employees Which Report to Each Employee",
+      "url": "https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "self-join",
+        "group-by",
+        "avg"
+      ],
+      "theory_id": "S03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1789,
+      "title": "Primary Department for Each Employee",
+      "url": "https://leetcode.com/problems/primary-department-for-each-employee/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "group-by",
+        "union",
+        "conditional-aggregation"
+      ],
+      "theory_id": "S06",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 610,
+      "title": "Triangle Judgement",
+      "url": "https://leetcode.com/problems/triangle-judgement/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "case",
+        "boolean-logic"
+      ],
+      "theory_id": "S01",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 180,
+      "title": "Consecutive Numbers",
+      "url": "https://leetcode.com/problems/consecutive-numbers/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "lag",
+        "lead",
+        "gaps-and-islands"
+      ],
+      "theory_id": "S05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1164,
+      "title": "Product Price at a Given Date",
+      "url": "https://leetcode.com/problems/product-price-at-a-given-date/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "as-of",
+        "ranking",
+        "cte",
+        "date"
+      ],
+      "theory_id": "S05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1204,
+      "title": "Last Person to Fit in the Bus",
+      "url": "https://leetcode.com/problems/last-person-to-fit-in-the-bus/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "window-frame",
+        "running-total",
+        "order-by"
+      ],
+      "theory_id": "S05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1907,
+      "title": "Count Salary Categories",
+      "url": "https://leetcode.com/problems/count-salary-categories/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "case",
+        "union",
+        "conditional-aggregation"
+      ],
+      "theory_id": "S06",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1978,
+      "title": "Employees Whose Manager Left the Company",
+      "url": "https://leetcode.com/problems/employees-whose-manager-left-the-company/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "anti-join",
+        "not-exists",
+        "null"
+      ],
+      "theory_id": "S03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 626,
+      "title": "Exchange Seats",
+      "url": "https://leetcode.com/problems/exchange-seats/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "case",
+        "lead",
+        "lag",
+        "order-by"
+      ],
+      "theory_id": "S05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1341,
+      "title": "Movie Rating",
+      "url": "https://leetcode.com/problems/movie-rating/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "group-by",
+        "union",
+        "order-by",
+        "limit"
+      ],
+      "theory_id": "S06",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1321,
+      "title": "Restaurant Growth",
+      "url": "https://leetcode.com/problems/restaurant-growth/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "window-frame",
+        "moving-average",
+        "date",
+        "cte"
+      ],
+      "theory_id": "S05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 602,
+      "title": "Friend Requests II: Who Has the Most Friends",
+      "url": "https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "union-all",
+        "group-by",
+        "graph"
+      ],
+      "theory_id": "S06",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 585,
+      "title": "Investments in 2016",
+      "url": "https://leetcode.com/problems/investments-in-2016/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "window-aggregate",
+        "duplicates",
+        "group-by"
+      ],
+      "theory_id": "S04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 185,
+      "title": "Department Top Three Salaries",
+      "url": "https://leetcode.com/problems/department-top-three-salaries/",
+      "track": "sql",
+      "difficulty": "Hard",
+      "tier": "core",
+      "tags": [
+        "dense-rank",
+        "top-n-per-group",
+        "window-function"
+      ],
+      "theory_id": "S04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1667,
+      "title": "Fix Names in a Table",
+      "url": "https://leetcode.com/problems/fix-names-in-a-table/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "string",
+        "case"
+      ],
+      "theory_id": "S06",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1527,
+      "title": "Patients With a Condition",
+      "url": "https://leetcode.com/problems/patients-with-a-condition/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "string",
+        "pattern-matching"
+      ],
+      "theory_id": "S06",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 196,
+      "title": "Delete Duplicate Emails",
+      "url": "https://leetcode.com/problems/delete-duplicate-emails/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "extension",
+      "tags": [
+        "deduplication",
+        "delete",
+        "self-join"
+      ],
+      "theory_id": "S07",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 176,
+      "title": "Second Highest Salary",
+      "url": "https://leetcode.com/problems/second-highest-salary/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "ranking",
+        "distinct",
+        "scalar-subquery",
+        "null"
+      ],
+      "theory_id": "S04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1484,
+      "title": "Group Sold Products By The Date",
+      "url": "https://leetcode.com/problems/group-sold-products-by-the-date/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "string-aggregation",
+        "distinct",
+        "group-by"
+      ],
+      "theory_id": "S06",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1327,
+      "title": "List the Products Ordered in a Period",
+      "url": "https://leetcode.com/problems/list-the-products-ordered-in-a-period/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "date",
+        "group-by",
+        "having"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 1517,
+      "title": "Find Users With Valid E-Mails",
+      "url": "https://leetcode.com/problems/find-users-with-valid-e-mails/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "extension",
+      "tags": [
+        "regex",
+        "string"
+      ],
+      "theory_id": "S06",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 175,
+      "title": "Combine Two Tables",
+      "url": "https://leetcode.com/problems/combine-two-tables/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "left-join",
+        "null"
+      ],
+      "theory_id": "S03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 177,
+      "title": "Nth Highest Salary",
+      "url": "https://leetcode.com/problems/nth-highest-salary/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "extension",
+      "tags": [
+        "dense-rank",
+        "top-n-per-group",
+        "scalar-subquery"
+      ],
+      "theory_id": "S04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 178,
+      "title": "Rank Scores",
+      "url": "https://leetcode.com/problems/rank-scores/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "dense-rank",
+        "rank",
+        "row-number",
+        "window-function"
+      ],
+      "theory_id": "S04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 181,
+      "title": "Employees Earning More Than Their Managers",
+      "url": "https://leetcode.com/problems/employees-earning-more-than-their-managers/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "self-join"
+      ],
+      "theory_id": "S03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 182,
+      "title": "Duplicate Emails",
+      "url": "https://leetcode.com/problems/duplicate-emails/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "duplicates",
+        "group-by",
+        "having"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 183,
+      "title": "Customers Who Never Order",
+      "url": "https://leetcode.com/problems/customers-who-never-order/",
+      "track": "sql",
+      "difficulty": "Easy",
+      "tier": "core",
+      "tags": [
+        "anti-join",
+        "not-exists",
+        "null"
+      ],
+      "theory_id": "S03",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 184,
+      "title": "Department Highest Salary",
+      "url": "https://leetcode.com/problems/department-highest-salary/",
+      "track": "sql",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "top-n-per-group",
+        "join",
+        "cte"
+      ],
+      "theory_id": "S04",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 262,
+      "title": "Trips and Users",
+      "url": "https://leetcode.com/problems/trips-and-users/",
+      "track": "sql",
+      "difficulty": "Hard",
+      "tier": "stretch",
+      "tags": [
+        "conditional-aggregation",
+        "date",
+        "join"
+      ],
+      "theory_id": "S02",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 601,
+      "title": "Human Traffic of Stadium",
+      "url": "https://leetcode.com/problems/human-traffic-of-stadium/",
+      "track": "sql",
+      "difficulty": "Hard",
+      "tier": "stretch",
+      "tags": [
+        "gaps-and-islands",
+        "row-number",
+        "cte"
+      ],
+      "theory_id": "S05",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 75,
+      "title": "Sort Colors",
+      "url": "https://leetcode.com/problems/sort-colors/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "array",
+        "sorting",
+        "two-pointers",
+        "three-way-partition"
+      ],
+      "theory_id": "P15",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    },
+    {
+      "id": 912,
+      "title": "Sort an Array",
+      "url": "https://leetcode.com/problems/sort-an-array/",
+      "track": "python",
+      "difficulty": "Medium",
+      "tier": "core",
+      "tags": [
+        "array",
+        "sorting",
+        "divide-and-conquer"
+      ],
+      "theory_id": "P15",
+      "verified_on": "2026-11-10",
+      "verification": "official_problem_page",
+      "execution": "external_leetcode",
+      "local_judge_available": false
+    }
+  ]
+}
