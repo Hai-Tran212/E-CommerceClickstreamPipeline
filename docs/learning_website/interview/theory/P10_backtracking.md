@@ -20,6 +20,7 @@ quyết định. Append **copy** vào result vì path còn được sửa ở nh
 # study-check: p10-subsets
 def subsets(values):
     result, path = [], []
+
     def visit(i):
         if i == len(values):
             result.append(path.copy())
@@ -28,8 +29,11 @@ def subsets(values):
         path.append(values[i])
         visit(i + 1)
         path.pop()
+
     visit(0)
     return result
+
+
 assert subsets([1, 2]) == [[], [2], [1], [1, 2]]
 assert subsets([]) == [[]]
 ```

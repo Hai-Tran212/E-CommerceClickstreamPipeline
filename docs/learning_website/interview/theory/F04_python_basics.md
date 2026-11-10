@@ -19,6 +19,8 @@ def positive_total(values):
         if value > 0:
             total += value
     return total
+
+
 assert positive_total([3, -2, 1]) == 4
 assert positive_total([]) == 0
 ```

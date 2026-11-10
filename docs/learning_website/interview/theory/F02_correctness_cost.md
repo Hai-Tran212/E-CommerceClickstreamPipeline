@@ -35,6 +35,8 @@ chạy. Sliding window có hai pointers cùng chỉ tiến nên tổng bước O
 # study-check: f02-count-work
 def pair_count(n):
     return sum(1 for i in range(n) for j in range(i + 1, n))
+
+
 assert pair_count(8) == 28
 ```
 

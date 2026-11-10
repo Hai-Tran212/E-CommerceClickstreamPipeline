@@ -29,6 +29,8 @@ def lower_bound(a, x):
         else:
             lo = mid + 1
     return lo
+
+
 assert lower_bound([2, 4, 4, 9], 4) == 1
 assert lower_bound([2, 4], 8) == 2
 assert lower_bound([], 4) == 0
@@ -41,6 +43,10 @@ Koko-style: tăng speed không làm required time tăng; chứng minh monotonici
 Rotated sorted array không có a[i]>=x đơn điệu toàn cục. Cần invariant khác, dựa
 vào nửa nào sorted và constraints duplicates; đừng dùng lower_bound nguyên xi.
 `bisect_left` tìm insertion point, không tự xác nhận equality hoặc original index.
+
+Flatten matrix rồi binary search chỉ đúng khi **row-major sequence sorted**.
+Rows riêng lẻ sorted chưa đủ: `[[1,9],[2,10]]` flatten thành `[1,9,2,10]`, predicate
+không còn monotone. Constraint giữa cuối row trước và đầu row sau là điều cần kiểm.
 
 **Bẫy:** `hi=mid` kết hợp inclusive interval không shrink ở mọi case.
 **Checkpoint:** tự trace n=0,1, duplicate keys và target ngoài range.

@@ -1,0 +1,1407 @@
+{
+  "schema_version": 1,
+  "origin_policy": "All exercises and case data are locally authored; not official LeetCode tests.",
+  "challenges": [
+    {
+      "id": "PY01",
+      "title": "Count set bits with an explicit integer domain",
+      "track": "python",
+      "origin": "local-original",
+      "theory_ids": [
+        "F00",
+        "P14"
+      ],
+      "tags": [
+        "binary",
+        "bit-manipulation"
+      ],
+      "leetcode_refs": [
+        191,
+        338
+      ],
+      "signature": "solve(number)",
+      "comparison": "exact",
+      "cases": [
+        {
+          "name": "zero",
+          "visibility": "sample",
+          "input": 0,
+          "expected": 0
+        },
+        {
+          "name": "thirteen",
+          "visibility": "sample",
+          "input": 13,
+          "expected": 3
+        },
+        {
+          "name": "single_bit",
+          "visibility": "submission",
+          "input": 256,
+          "expected": 1
+        },
+        {
+          "name": "all_byte_bits",
+          "visibility": "submission",
+          "input": 255,
+          "expected": 8
+        },
+        {
+          "name": "negative",
+          "visibility": "submission",
+          "input": -1,
+          "expected_error": "ValueError"
+        },
+        {
+          "name": "bool_is_not_integer_input",
+          "visibility": "submission",
+          "input": true,
+          "expected_error": "ValueError"
+        },
+        {
+          "name": "safe_wide_integer",
+          "visibility": "submission",
+          "input": 4294967295,
+          "expected": 32
+        }
+      ]
+    },
+    {
+      "id": "PY02",
+      "title": "Immutable deliveries and first-occurrence order",
+      "track": "python",
+      "origin": "local-original",
+      "theory_ids": [
+        "F03",
+        "P01"
+      ],
+      "tags": [
+        "hash-map",
+        "duplicates"
+      ],
+      "leetcode_refs": [
+        217
+      ],
+      "signature": "solve(rows)",
+      "comparison": "exact",
+      "cases": [
+        {
+          "name": "empty",
+          "visibility": "sample",
+          "input": [],
+          "expected": []
+        },
+        {
+          "name": "identical_retry",
+          "visibility": "sample",
+          "input": [
+            {
+              "id": "a",
+              "price": "7"
+            },
+            {
+              "id": "a",
+              "price": "7"
+            }
+          ],
+          "expected": [
+            {
+              "id": "a",
+              "price": "7"
+            }
+          ]
+        },
+        {
+          "name": "same_business_different_ids",
+          "visibility": "submission",
+          "input": [
+            {
+              "id": "a",
+              "price": "7"
+            },
+            {
+              "id": "b",
+              "price": "7"
+            }
+          ],
+          "expected": [
+            {
+              "id": "a",
+              "price": "7"
+            },
+            {
+              "id": "b",
+              "price": "7"
+            }
+          ]
+        },
+        {
+          "name": "interleaved_retry",
+          "visibility": "submission",
+          "input": [
+            {
+              "id": "b",
+              "price": "2"
+            },
+            {
+              "id": "a",
+              "price": "3"
+            },
+            {
+              "id": "b",
+              "price": "2"
+            }
+          ],
+          "expected": [
+            {
+              "id": "b",
+              "price": "2"
+            },
+            {
+              "id": "a",
+              "price": "3"
+            }
+          ]
+        },
+        {
+          "name": "conflicting_price",
+          "visibility": "submission",
+          "input": [
+            {
+              "id": "a",
+              "price": "7"
+            },
+            {
+              "id": "a",
+              "price": "8"
+            }
+          ],
+          "expected_error": "ValueError"
+        },
+        {
+          "name": "raw_string_conflict",
+          "visibility": "submission",
+          "input": [
+            {
+              "id": "a",
+              "price": "1.0"
+            },
+            {
+              "id": "a",
+              "price": "1.00"
+            }
+          ],
+          "expected_error": "ValueError"
+        }
+      ]
+    },
+    {
+      "id": "PY03",
+      "title": "Count contiguous exact-sum intervals",
+      "track": "python",
+      "origin": "local-original",
+      "theory_ids": [
+        "P03"
+      ],
+      "tags": [
+        "prefix-sum",
+        "hash-map"
+      ],
+      "leetcode_refs": [
+        560
+      ],
+      "signature": "solve(arguments)",
+      "comparison": "exact",
+      "cases": [
+        {
+          "name": "mixed_signs",
+          "visibility": "sample",
+          "input": {
+            "values": [
+              2,
+              -2,
+              2
+            ],
+            "k": 2
+          },
+          "expected": 3
+        },
+        {
+          "name": "empty",
+          "visibility": "submission",
+          "input": {
+            "values": [],
+            "k": 0
+          },
+          "expected": 0
+        },
+        {
+          "name": "zero_prefixes",
+          "visibility": "submission",
+          "input": {
+            "values": [
+              0,
+              0,
+              0
+            ],
+            "k": 0
+          },
+          "expected": 6
+        },
+        {
+          "name": "all_ones",
+          "visibility": "submission",
+          "input": {
+            "values": [
+              1,
+              1,
+              1
+            ],
+            "k": 2
+          },
+          "expected": 2
+        },
+        {
+          "name": "negative_target",
+          "visibility": "submission",
+          "input": {
+            "values": [
+              -1,
+              -1,
+              1
+            ],
+            "k": -1
+          },
+          "expected": 3
+        },
+        {
+          "name": "no_match",
+          "visibility": "submission",
+          "input": {
+            "values": [
+              2,
+              4
+            ],
+            "k": 3
+          },
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "id": "PY04",
+      "title": "Streaming top-k with multiplicity",
+      "track": "python",
+      "origin": "local-original",
+      "theory_ids": [
+        "P08"
+      ],
+      "tags": [
+        "heap",
+        "top-k",
+        "stream"
+      ],
+      "leetcode_refs": [
+        703,
+        215
+      ],
+      "signature": "solve(arguments)",
+      "comparison": "exact",
+      "cases": [
+        {
+          "name": "basic",
+          "visibility": "sample",
+          "input": {
+            "values": [
+              5,
+              1,
+              7,
+              3
+            ],
+            "k": 2
+          },
+          "expected": [
+            7,
+            5
+          ]
+        },
+        {
+          "name": "empty",
+          "visibility": "submission",
+          "input": {
+            "values": [],
+            "k": 2
+          },
+          "expected": []
+        },
+        {
+          "name": "zero_k",
+          "visibility": "submission",
+          "input": {
+            "values": [
+              1,
+              2
+            ],
+            "k": 0
+          },
+          "expected": []
+        },
+        {
+          "name": "negative_k",
+          "visibility": "submission",
+          "input": {
+            "values": [
+              1
+            ],
+            "k": -1
+          },
+          "expected": []
+        },
+        {
+          "name": "duplicates",
+          "visibility": "submission",
+          "input": {
+            "values": [
+              7,
+              7,
+              1
+            ],
+            "k": 2
+          },
+          "expected": [
+            7,
+            7
+          ]
+        },
+        {
+          "name": "k_above_n",
+          "visibility": "submission",
+          "input": {
+            "values": [
+              -3,
+              0,
+              -1
+            ],
+            "k": 8
+          },
+          "expected": [
+            0,
+            -1,
+            -3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PY05",
+      "title": "Directed unweighted hop distances",
+      "track": "python",
+      "origin": "local-original",
+      "theory_ids": [
+        "P05",
+        "P12"
+      ],
+      "tags": [
+        "graph",
+        "bfs",
+        "queue"
+      ],
+      "leetcode_refs": [
+        994,
+        133
+      ],
+      "signature": "solve(arguments)",
+      "comparison": "exact",
+      "cases": [
+        {
+          "name": "triangle",
+          "visibility": "sample",
+          "input": {
+            "graph": {
+              "a": [
+                "b",
+                "c"
+              ],
+              "b": [
+                "c"
+              ],
+              "c": []
+            },
+            "start": "a"
+          },
+          "expected": {
+            "a": 0,
+            "b": 1,
+            "c": 1
+          }
+        },
+        {
+          "name": "isolated",
+          "visibility": "submission",
+          "input": {
+            "graph": {},
+            "start": "a"
+          },
+          "expected": {
+            "a": 0
+          }
+        },
+        {
+          "name": "cycle",
+          "visibility": "submission",
+          "input": {
+            "graph": {
+              "a": [
+                "b"
+              ],
+              "b": [
+                "a"
+              ]
+            },
+            "start": "a"
+          },
+          "expected": {
+            "a": 0,
+            "b": 1
+          }
+        },
+        {
+          "name": "unreachable",
+          "visibility": "submission",
+          "input": {
+            "graph": {
+              "a": [
+                "b"
+              ],
+              "z": [
+                "x"
+              ]
+            },
+            "start": "a"
+          },
+          "expected": {
+            "a": 0,
+            "b": 1
+          }
+        },
+        {
+          "name": "duplicate_edges",
+          "visibility": "submission",
+          "input": {
+            "graph": {
+              "a": [
+                "b",
+                "b"
+              ],
+              "b": [
+                "c"
+              ]
+            },
+            "start": "a"
+          },
+          "expected": {
+            "a": 0,
+            "b": 1,
+            "c": 2
+          }
+        },
+        {
+          "name": "self_cycle",
+          "visibility": "submission",
+          "input": {
+            "graph": {
+              "a": [
+                "a"
+              ]
+            },
+            "start": "a"
+          },
+          "expected": {
+            "a": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "PY06",
+      "title": "Sum bounded source decimal strings exactly",
+      "track": "python",
+      "origin": "local-original",
+      "theory_ids": [
+        "F01"
+      ],
+      "tags": [
+        "decimal"
+      ],
+      "leetcode_refs": [],
+      "signature": "solve(values)",
+      "comparison": "decimal_string",
+      "cases": [
+        {
+          "name": "empty",
+          "visibility": "sample",
+          "input": [],
+          "expected": "0"
+        },
+        {
+          "name": "simple",
+          "visibility": "sample",
+          "input": [
+            "0.1",
+            "0.2"
+          ],
+          "expected": "0.3"
+        },
+        {
+          "name": "tiny_digits",
+          "visibility": "submission",
+          "input": [
+            "0.100000000000000000001",
+            "0.2"
+          ],
+          "expected": "0.300000000000000000001"
+        },
+        {
+          "name": "trailing_zeroes",
+          "visibility": "submission",
+          "input": [
+            "1.00",
+            "2.500"
+          ],
+          "expected": "3.5"
+        },
+        {
+          "name": "negative",
+          "visibility": "submission",
+          "input": [
+            "-0.01"
+          ],
+          "expected_error": "ValueError"
+        },
+        {
+          "name": "not_finite",
+          "visibility": "submission",
+          "input": [
+            "NaN"
+          ],
+          "expected_error": "ValueError"
+        },
+        {
+          "name": "malformed",
+          "visibility": "submission",
+          "input": [
+            "price"
+          ],
+          "expected_error": "ValueError"
+        },
+        {
+          "name": "float_input",
+          "visibility": "submission",
+          "input": [
+            0.1
+          ],
+          "expected_error": "ValueError"
+        }
+      ]
+    },
+    {
+      "id": "SQL01",
+      "title": "Zero-event customers and exact integer-unit totals",
+      "track": "sql",
+      "origin": "local-original",
+      "dialect": "sqlite",
+      "theory_ids": [
+        "S02",
+        "S03"
+      ],
+      "tags": [
+        "left-join",
+        "count",
+        "group-by"
+      ],
+      "leetcode_refs": [
+        1280,
+        175
+      ],
+      "comparison": "ordered_rows",
+      "schema": "CREATE TABLE customers(id INTEGER PRIMARY KEY); CREATE TABLE events(id INTEGER PRIMARY KEY,customer_id INTEGER,amount INTEGER NOT NULL);",
+      "cases": [
+        {
+          "name": "one_customer_without_events",
+          "visibility": "sample",
+          "input": {
+            "customers": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "events": [
+              [
+                10,
+                1,
+                3
+              ],
+              [
+                11,
+                1,
+                3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              1,
+              2,
+              6
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "empty_all",
+          "visibility": "submission",
+          "input": {
+            "customers": [],
+            "events": []
+          },
+          "expected": []
+        },
+        {
+          "name": "empty_events",
+          "visibility": "submission",
+          "input": {
+            "customers": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "events": []
+          },
+          "expected": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "orphan_event",
+          "visibility": "submission",
+          "input": {
+            "customers": [
+              [
+                1
+              ]
+            ],
+            "events": [
+              [
+                10,
+                2,
+                8
+              ]
+            ]
+          },
+          "expected": [
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "zero_amount",
+          "visibility": "submission",
+          "input": {
+            "customers": [
+              [
+                1
+              ]
+            ],
+            "events": [
+              [
+                10,
+                1,
+                0
+              ]
+            ]
+          },
+          "expected": [
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SQL02",
+      "title": "Top two amount ranks within each team",
+      "track": "sql",
+      "origin": "local-original",
+      "dialect": "sqlite",
+      "theory_ids": [
+        "S04"
+      ],
+      "tags": [
+        "dense-rank",
+        "top-n-per-group"
+      ],
+      "leetcode_refs": [
+        185,
+        178
+      ],
+      "comparison": "bag_rows",
+      "schema": "CREATE TABLE measurements(id INTEGER PRIMARY KEY,team TEXT NOT NULL,amount INTEGER NOT NULL);",
+      "cases": [
+        {
+          "name": "ties_and_reset",
+          "visibility": "sample",
+          "input": {
+            "measurements": [
+              [
+                1,
+                "A",
+                9
+              ],
+              [
+                2,
+                "A",
+                9
+              ],
+              [
+                3,
+                "A",
+                7
+              ],
+              [
+                4,
+                "A",
+                5
+              ],
+              [
+                5,
+                "B",
+                2
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "A",
+              1,
+              9
+            ],
+            [
+              "A",
+              2,
+              9
+            ],
+            [
+              "A",
+              3,
+              7
+            ],
+            [
+              "B",
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "name": "empty",
+          "visibility": "submission",
+          "input": {
+            "measurements": []
+          },
+          "expected": []
+        },
+        {
+          "name": "one_distinct",
+          "visibility": "submission",
+          "input": {
+            "measurements": [
+              [
+                1,
+                "A",
+                4
+              ],
+              [
+                2,
+                "A",
+                4
+              ],
+              [
+                3,
+                "A",
+                4
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "A",
+              1,
+              4
+            ],
+            [
+              "A",
+              2,
+              4
+            ],
+            [
+              "A",
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "name": "third_rank_excluded",
+          "visibility": "submission",
+          "input": {
+            "measurements": [
+              [
+                1,
+                "A",
+                1
+              ],
+              [
+                2,
+                "A",
+                3
+              ],
+              [
+                3,
+                "A",
+                2
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "A",
+              2,
+              3
+            ],
+            [
+              "A",
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "name": "independent_teams",
+          "visibility": "submission",
+          "input": {
+            "measurements": [
+              [
+                1,
+                "A",
+                9
+              ],
+              [
+                2,
+                "B",
+                2
+              ],
+              [
+                3,
+                "B",
+                2
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "A",
+              1,
+              9
+            ],
+            [
+              "B",
+              2,
+              2
+            ],
+            [
+              "B",
+              3,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SQL03",
+      "title": "An event-by-event running total",
+      "track": "sql",
+      "origin": "local-original",
+      "dialect": "sqlite",
+      "theory_ids": [
+        "S05"
+      ],
+      "tags": [
+        "window-frame",
+        "running-total",
+        "order-by"
+      ],
+      "leetcode_refs": [
+        1204
+      ],
+      "comparison": "ordered_rows",
+      "schema": "CREATE TABLE events(id INTEGER PRIMARY KEY,day_no INTEGER NOT NULL,amount INTEGER NOT NULL);",
+      "cases": [
+        {
+          "name": "same_day_events",
+          "visibility": "sample",
+          "input": {
+            "events": [
+              [
+                1,
+                1,
+                3
+              ],
+              [
+                2,
+                1,
+                3
+              ],
+              [
+                3,
+                2,
+                1
+              ]
+            ]
+          },
+          "expected": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ]
+        },
+        {
+          "name": "empty",
+          "visibility": "submission",
+          "input": {
+            "events": []
+          },
+          "expected": []
+        },
+        {
+          "name": "input_out_of_order",
+          "visibility": "submission",
+          "input": {
+            "events": [
+              [
+                2,
+                2,
+                5
+              ],
+              [
+                1,
+                1,
+                2
+              ]
+            ]
+          },
+          "expected": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              7
+            ]
+          ]
+        },
+        {
+          "name": "negative_adjustment",
+          "visibility": "submission",
+          "input": {
+            "events": [
+              [
+                1,
+                1,
+                5
+              ],
+              [
+                2,
+                2,
+                -2
+              ]
+            ]
+          },
+          "expected": [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "name": "tie_breaker",
+          "visibility": "submission",
+          "input": {
+            "events": [
+              [
+                2,
+                1,
+                4
+              ],
+              [
+                1,
+                1,
+                2
+              ]
+            ]
+          },
+          "expected": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              6
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SQL04",
+      "title": "Contiguous day-index islands per entity",
+      "track": "sql",
+      "origin": "local-original",
+      "dialect": "sqlite",
+      "theory_ids": [
+        "S05"
+      ],
+      "tags": [
+        "gaps-and-islands",
+        "row-number",
+        "distinct"
+      ],
+      "leetcode_refs": [
+        601,
+        180
+      ],
+      "comparison": "bag_rows",
+      "schema": "CREATE TABLE deliveries(entity TEXT NOT NULL,day_no INTEGER NOT NULL);",
+      "cases": [
+        {
+          "name": "duplicates_gaps_entities",
+          "visibility": "sample",
+          "input": {
+            "deliveries": [
+              [
+                "a",
+                1
+              ],
+              [
+                "a",
+                2
+              ],
+              [
+                "a",
+                2
+              ],
+              [
+                "a",
+                4
+              ],
+              [
+                "a",
+                5
+              ],
+              [
+                "b",
+                2
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "a",
+              1,
+              2,
+              2
+            ],
+            [
+              "a",
+              4,
+              5,
+              2
+            ],
+            [
+              "b",
+              2,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "empty",
+          "visibility": "submission",
+          "input": {
+            "deliveries": []
+          },
+          "expected": []
+        },
+        {
+          "name": "one_day",
+          "visibility": "submission",
+          "input": {
+            "deliveries": [
+              [
+                "a",
+                9
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "a",
+              9,
+              9,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "duplicate_only",
+          "visibility": "submission",
+          "input": {
+            "deliveries": [
+              [
+                "a",
+                3
+              ],
+              [
+                "a",
+                3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "a",
+              3,
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "separate_partitions",
+          "visibility": "submission",
+          "input": {
+            "deliveries": [
+              [
+                "a",
+                1
+              ],
+              [
+                "a",
+                2
+              ],
+              [
+                "b",
+                2
+              ],
+              [
+                "b",
+                3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "a",
+              1,
+              2,
+              2
+            ],
+            [
+              "b",
+              2,
+              3,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SQL05",
+      "title": "Customers without a matching purchase",
+      "track": "sql",
+      "origin": "local-original",
+      "dialect": "sqlite",
+      "theory_ids": [
+        "S03"
+      ],
+      "tags": [
+        "anti-join",
+        "not-exists",
+        "null"
+      ],
+      "leetcode_refs": [
+        183
+      ],
+      "comparison": "ordered_rows",
+      "schema": "CREATE TABLE customers(id INTEGER PRIMARY KEY); CREATE TABLE purchases(id INTEGER PRIMARY KEY,customer_id INTEGER);",
+      "cases": [
+        {
+          "name": "nullable_right_key",
+          "visibility": "sample",
+          "input": {
+            "customers": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "purchases": [
+              [
+                10,
+                1
+              ],
+              [
+                11,
+                null
+              ]
+            ]
+          },
+          "expected": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "name": "empty_right",
+          "visibility": "submission",
+          "input": {
+            "customers": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "purchases": []
+          },
+          "expected": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "name": "empty_left",
+          "visibility": "submission",
+          "input": {
+            "customers": [],
+            "purchases": [
+              [
+                10,
+                null
+              ]
+            ]
+          },
+          "expected": []
+        },
+        {
+          "name": "duplicate_matches",
+          "visibility": "submission",
+          "input": {
+            "customers": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "purchases": [
+              [
+                10,
+                1
+              ],
+              [
+                11,
+                1
+              ]
+            ]
+          },
+          "expected": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "name": "all_matched",
+          "visibility": "submission",
+          "input": {
+            "customers": [
+              [
+                1
+              ]
+            ],
+            "purchases": [
+              [
+                10,
+                1
+              ]
+            ]
+          },
+          "expected": []
+        }
+      ]
+    }
+  ]
+}

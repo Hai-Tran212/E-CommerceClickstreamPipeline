@@ -20,6 +20,8 @@ trước khi ghi đè link, nếu không mất đường tới remaining suffix.
 class Node:
     def __init__(self, value, next_node=None):
         self.value, self.next = value, next_node
+
+
 def reverse(head):
     previous = None
     while head is not None:
@@ -27,6 +29,8 @@ def reverse(head):
         head.next = previous
         previous, head = head, following
     return previous
+
+
 head = reverse(Node(1, Node(2)))
 assert (head.value, head.next.value, head.next.next) == (2, 1, None)
 assert reverse(None) is None

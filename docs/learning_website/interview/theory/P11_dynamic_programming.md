@@ -19,6 +19,8 @@ def stairs(n):
     for step in range(2, n + 1):
         previous, current = current, previous + current
     return 1 if n == 0 else current
+
+
 assert [stairs(n) for n in range(5)] == [1, 1, 2, 3, 5]
 ```
 
@@ -41,6 +43,21 @@ Init best=0 sẽ trả empty sum0, sai contract nonempty.
 0/1 sum: có một coin2. Update ascending làm reachable2→reachable4 cùng lượt,
 vô tình biến thành unbounded. Update descending giữ invariant dùng item tối đa1.
 ```
+
+```text
+LCS hai strings X="ab", Y="ac":
+               Y prefix
+               ""   a   ac
+X prefix ""     0   0    0
+         a      0   1    1
+         ab     0   1    1
+dp[2][2]: b≠c → max(dp[1][2],dp[2][1])=1.
+Mỗi cell chỉ phụ thuộc trái/trên/chéo đã tính; O(len(X)*len(Y)) states.
+```
+
+Với minimum coin change, greedy không luôn đúng: coins `[1,3,4]`, amount6,
+chọn4 rồi1+1 dùng3 coins, còn3+3 chỉ dùng2. Cần recurrence/điều kiện riêng,
+không suy từ greedy interval scheduling sang mọi optimization problem.
 
 **Checkpoint:** nói state, transition, base, dependency order và số states trước
 khi code. Recursion không tự là DP nếu chưa có reuse. Bài: LC70,198,322,62;

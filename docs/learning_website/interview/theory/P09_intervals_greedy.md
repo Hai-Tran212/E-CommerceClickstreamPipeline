@@ -41,6 +41,8 @@ def reachable(values):
             return False
         farthest = max(farthest, i + jump)
     return True
+
+
 assert reachable([2, 0, 1])
 assert not reachable([1, 0, 2])
 ```

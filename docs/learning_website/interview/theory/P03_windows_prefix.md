@@ -15,6 +15,10 @@ Variable window cần điều kiện validity mà việc di chuyển boundary c�
 Longest unique substring: giữ frequency/counts của window, shrink tới khi không
 còn duplicate; mỗi index thêm/bỏ tối đa một lần → O(n) average hashing.
 
+Minimum-cover window phải giữ required multiplicities. Nếu target là`aab`,
+window`ab` có đủ set characters nhưng thiếu một`a`; set equality không đủ làm
+validity predicate. Mỗi pattern cần predicate riêng trước khi viết vòng shrink.
+
 ```text
 "abca": r thêm a cuối → [a,b,c,a] invalid
          bỏ a đầu    → [b,c,a] valid, length3
@@ -44,6 +48,8 @@ def count_sums(values, k):
         answer += frequencies.get(prefix - k, 0)
         frequencies[prefix] = frequencies.get(prefix, 0) + 1
     return answer
+
+
 assert count_sums([1, -1, 1], 1) == 3
 assert count_sums([], 0) == 0
 assert count_sums([0, 0], 0) == 3

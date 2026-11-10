@@ -23,6 +23,8 @@ def pair(a, target):
             return [seen[target - x], i]
         seen[x] = i
     return None
+
+
 assert pair([4, 4], 8) == [0, 1]
 assert pair([4], 8) is None
 ```

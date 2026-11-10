@@ -28,6 +28,8 @@ def sorted_pair(a, target):
         else:
             right -= 1
     return None
+
+
 assert sorted_pair([1, 3, 4, 7], 8) == (0, 3)
 assert sorted_pair([1, 3, 4, 7], 9) is None
 ```
@@ -38,6 +40,10 @@ thể làm mất original indices nếu không mang indices theo.
 Palindrome dùng opposing pointers so hai đầu rồi thu vùng chưa kiểm. Fast/slow
 pointer ở linked list có invariant khác; đọc P06. Three-sum: sort, cố định một
 value rồi two-sum phần đuôi, O(n²); skip equal values theo contract unique triples.
+
+Container area=min(height[left],height[right])*(right-left). Giữ nguyên đầu thấp
+và giảm width không thể tăng area; vì vậy bỏ đầu thấp là an toàn khi tìm maximum.
+Đây là một proof riêng, không phải phép move theo tổng của sorted two-sum.
 
 **Bẫy:** input không sorted không cho phép suy luận tổng quá nhỏ thì tăng left.
 **Checkpoint:** nói rõ mỗi lần move bỏ những cặp nào và tại sao an toàn.

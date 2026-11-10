@@ -65,6 +65,20 @@ So previous-day cần kiểm date difference=1 hoặc self join theo date-1. Mon
 retention cũng phải định nghĩa cohort, distinct customers, first-event rule,
 next-day/next-period và denominator. Một user nhiều events không làm cohort lớn hơn.
 
+```sql
+-- sql-check: s05-lag-calendar
+WITH t(day_no,v) AS (VALUES (1,4),(3,7),(4,8))
+SELECT day_no,v,LAG(v) OVER(ORDER BY day_no),
+ day_no-LAG(day_no) OVER(ORDER BY day_no),
+ AVG(v) OVER(ORDER BY day_no ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)
+FROM t ORDER BY day_no;
+-- expected: [[1,4,null,null,4.0],[3,7,4,2,5.5],[4,8,7,1,7.5]]
+```
+
+Ở day3, previous row là day1, gap2; moving2-row average5.5 không phải một phép
+tự hiểu calendar. Ví dụ dùng integer units và averages có .5 để tránh lẫn với
+exact decimal monetary arithmetic.
+
 ## Moving average và daily grain
 
 `ROWS 6 PRECEDING` là7 rows, không luôn7 ngày. Muốn7 calendar days: aggregate

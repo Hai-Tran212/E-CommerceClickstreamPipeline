@@ -39,6 +39,8 @@ def waits(values):
             answer[j] = i - j
         stack.append(i)
     return answer
+
+
 assert waits([30, 35, 32, 40]) == [1, 2, 1, 0]
 assert waits([30, 30]) == [0, 0]
 ```

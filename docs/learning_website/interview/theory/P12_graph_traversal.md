@@ -20,6 +20,8 @@ edges** khi các edges có cùng cost. Không áp trực tiếp cho weighted gra
 ```python
 # study-check: p12-bfs
 from collections import deque
+
+
 def distances(graph, start):
     queue, distance = deque([start]), {start: 0}
     while queue:
@@ -29,7 +31,13 @@ def distances(graph, start):
                 distance[neighbor] = distance[node] + 1
                 queue.append(neighbor)
     return distance
-assert distances({"a": ["b", "c"], "b": ["c"], "c": ["a"]}, "a") == {"a": 0, "b": 1, "c": 1}
+
+
+assert distances({"a": ["b", "c"], "b": ["c"], "c": ["a"]}, "a") == {
+    "a": 0,
+    "b": 1,
+    "c": 1,
+}
 ```
 
 Adjacency-list traversal O(V+E), auxiliary O(V). Adjacency matrix scan có thể

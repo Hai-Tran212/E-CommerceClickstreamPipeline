@@ -20,6 +20,8 @@ def height(node):
     if node is None:
         return 0
     return 1 + max(height(node[1]), height(node[2]))
+
+
 tree = (4, (2, (1, None, None), (3, None, None)), (6, None, None))
 assert height(tree) == 3
 ```

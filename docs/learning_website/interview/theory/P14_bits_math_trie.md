@@ -1,6 +1,7 @@
 # P14 — Bit patterns, math và prefix trie
 
-**Trước bài:** F00, P01/P07/P11. Đây là ba nhóm mở rộng riêng; không phải mọi bài
+**Trước bài:** F00/P01 cho phần bits/math; P07 trước phần trie; P11 khi dùng DP
+cho counting-bits. Đây là ba nhóm mở rộng riêng; không phải mọi bài
 math dùng bit, hoặc mọi bài string cần trie.
 
 ## Bits và XOR
@@ -27,6 +28,8 @@ def ones(n):
         n &= n - 1
         count += 1
     return count
+
+
 assert ones(12) == 2 and ones(0) == 0
 assert 6 ^ 2 ^ 6 == 2
 ```

@@ -22,6 +22,9 @@ quen trong project; không cần thêm frontend framework hay database server.
 - **Challenge:** đề Markdown, starter code và testcase files. Bài tập không được
   tự động sinh ra từ mọi code block: cần chọn input nhỏ, contract và expected
   results được review trước.
+- **Interview:** `interview/catalog.json` là external link metadata để filter theo
+  track, tags, difficulty và tier; `local_challenges.json` chỉ chứa original exercises.
+  Field `execution`/`origin` giúp UI không gộp external catalog thành local judge.
 - **SQLite:** chỉ lưu trạng thái người học: lesson progress, draft code và submissions.
   File database là local output được Git bỏ qua.
 
@@ -63,9 +66,16 @@ vụ toàn bộ filesystem hoặc biến một path tùy ý thành endpoint đ�
 
 ## SQL và Spark
 
-MVP bắt đầu bằng Python thuần. SQL cơ bản có thể chạy với database SQLite tạm
-được nạp fixture của từng bài. Bài PostgreSQL hoặc Spark không được chấm như thể
+MVP có Python thuần và SQL cơ bản với database SQLite in-memory mới cho mỗi case.
+Reference/fixtures đã được kiểm riêng trong `interview/`; bước triển khai website
+mới nối chúng vào Run/Submit, timeout và draft UI. SQL ordered results so list;
+unordered results so bag/Counter, giữ duplicate multiplicity. Bài PostgreSQL hoặc Spark không được chấm như thể
 SQLite có cùng dialect, Decimal behavior hoặc execution model.
+
+Core window lessons có tests cho ties, default RANGE, explicit ROWS và LAST_VALUE.
+Không auto-port các bài LeetCode dùng MySQL functions/regex sang SQLite. SQL
+reference runner hiện tại chỉ chạy queries do author review, không phải endpoint
+thực thi query từ browser đã được triển khai.
 
 Khi thêm Spark lab, tái sử dụng môi trường Spark/Delta đã có, chạy từng lab trên
 fixture nhỏ và ghi rõ runtime. Không khởi động lại full Ecommerce pipeline sau

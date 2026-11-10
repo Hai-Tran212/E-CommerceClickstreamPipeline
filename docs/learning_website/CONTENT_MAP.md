@@ -25,6 +25,9 @@ testcases; workbook dùng synthetic fixtures nhỏ được giữ kèm tài li�
 
 ## Danh mục học hiện có
 
+Bảng dưới là snapshot Ecommerce ban đầu. Phần interview mới do mình biên soạn
+được giữ riêng trong `interview/`, không chỉnh copies hoặc manifest của snapshot.
+
 | Nhóm | Nội dung chính | Lessons / solutions |
 |---|---|---:|
 | Phase 0 | Python, source profiling, Decimal, identity, SQL | 5 / 5 |
@@ -33,6 +36,25 @@ testcases; workbook dùng synthetic fixtures nhỏ được giữ kèm tài li�
 | Phase 3 | Star schema, Unknown, reconciliation, SQL metrics/ranking | 7 / 7 |
 | Phase 4 | DAG, retry, parameters, runtime, observability, backfill | 6 / 6 |
 | Tổng | Đường học từ source đến pipeline có evidence | **32 / 32** |
+
+## Nhánh interview mới
+
+| File / folder | Nội dung |
+|---|---|
+| [interview/README.md](interview/README.md) | Lối vào curriculum và quy cách theory |
+| [ROADMAP.md](interview/ROADMAP.md) | Prerequisites và lộ trình core/extension/stretch |
+| `interview/theory/` | 27 cards có illustrations; 5 foundation, 15 Python patterns, 7 SQL |
+| [PYTHON_CATALOG.md](interview/PYTHON_CATALOG.md) | 86 bài LeetCode dùng để luyện bằng Python |
+| [SQL_CATALOG.md](interview/SQL_CATALOG.md) | 59 bài LeetCode SQL |
+| [TAGS.md](interview/TAGS.md), [catalog.json](interview/catalog.json) | 115 learning tags và metadata máy đọc |
+| [LOCAL_CHALLENGES.md](interview/LOCAL_CHALLENGES.md) | 11 local exercises và comparison contracts |
+| [local_challenges.json](interview/local_challenges.json) | 64 author-owned sample/submission cases |
+| [verify_curriculum.py](interview/verify_curriculum.py) | Examples, local references, links và negative controls |
+| [SOURCES.md](interview/SOURCES.md) | Attribution, nguồn chính thức và giới hạn xác minh |
+
+Chỉ copy title/ID/difficulty/direct link từ LeetCode; learning tags tự biên soạn.
+Không đưa statements/editorials/hidden tests LeetCode vào docs. Theory và local
+fixtures tự viết được commit cùng website docs, khác private content snapshot.
 
 ## Mỗi loại docs xuất hiện ở đâu trên web?
 

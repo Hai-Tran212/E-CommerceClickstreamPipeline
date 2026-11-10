@@ -11,8 +11,9 @@ này biên soạn, không được quảng bá là official LeetCode tags hoặc
 - [PostgreSQL 16 SQL documentation](https://www.postgresql.org/docs/16/sql.html).
 - [SQLite window functions](https://www.sqlite.org/windowfunctions.html).
 
-Catalog là tuyển chọn độc lập gồm SQL50 và các bài SQL bổ sung, cùng Python
-patterns; không tự nhận là bản sao nguyên vẹn LeetCode75 hoặc official study plan.
+Catalog là tuyển chọn độc lập về SQL và Python patterns, tham khảo định hướng
+của SQL50/LeetCode75. Chỉ metadata từng problem đã được xác minh; không xác minh
+membership của từng bài trong official study plan hoặc nhận là bản sao nguyên vẹn.
 Không lưu toàn bộ statement, editorial, user solutions hoặc hidden tests của
 LeetCode. Đọc đề/constraints đầy đủ và submit trên trang gốc. Access hoặc dialect
 có thể đổi; metadata snapshot không cam kết mọi bài đều free.

@@ -46,6 +46,7 @@ biểu diễn hữu hạn trong decimal. Float có precision hữu hạn nên ph
 ```python
 # study-check: f01-numbers
 from decimal import Decimal, localcontext
+
 assert len("é") == 1 and len("é".encode("utf-8")) == 2
 assert 0.1 + 0.2 != 0.3
 with localcontext() as ctx:

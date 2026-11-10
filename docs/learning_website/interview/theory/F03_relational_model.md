@@ -18,7 +18,9 @@ Business values bằng nhau ≠ cùng occurrence identity.
 ```
 
 Candidate key là tập attributes xác định duy nhất một row theo contract. Primary
-key là key được chọn; composite key có nhiều columns. Foreign key ràng buộc một
+key là key được chọn và có uniqueness/NOT NULL; composite key có nhiều columns.
+UNIQUE constraint xử lý NULL theo engine/options, không được suy ra y hệt primary key.
+Foreign key ràng buộc một
 reference tới key bên parent, không tự chứng minh mọi JOIN là one-to-one.
 Quan hệ one-to-many làm số rows tăng hợp lệ khi grain đổi.
 

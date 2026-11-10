@@ -26,6 +26,8 @@ k=2, stream= [5,1,7,3]
 ```python
 # study-check: p08-topk
 import heapq
+
+
 def largest(values, k):
     if k <= 0:
         return []
@@ -35,6 +37,8 @@ def largest(values, k):
         if len(heap) > k:
             heapq.heappop(heap)
     return sorted(heap, reverse=True)
+
+
 assert largest([5, 1, 7, 3], 2) == [7, 5]
 assert largest([], 2) == []
 ```
