@@ -1,4 +1,10 @@
-*
-!Dockerfile.phase2
-!pyproject.toml
-!uv.lock
+.env*
+.git/
+.venv/
+data/
+docs/
+tests/
+notebooks/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/

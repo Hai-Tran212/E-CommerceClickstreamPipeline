@@ -1,0 +1,10 @@
+{
+  "environment": "lab",
+  "run_id": "sample-001",
+  "source_version": "phase4-fixture-v1",
+  "catalog_version": "120e6d51ae08b06c08428a4aa60de002e6bbf7a297c3bebd0c15491cb59d08fb",
+  "window_end": "2026-10-28T23:59:59+00:00",
+  "page_size": 2,
+  "expected_rows": {"transactions": 3, "customers": 3, "articles": 3},
+  "catalog_base_url": "http://catalog_api:8000"
+}

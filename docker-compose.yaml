@@ -10,5 +10,61 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  postgres_phase4:
+    image: postgres:16
+    profiles: [phase4]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ecommerce_phase4
+    ports:
+      - "127.0.0.1:5544:5432"
+    volumes:
+      - phase4_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  catalog_api:
+    image: ecommerce-phase4:local
+    build:
+      context: .
+      dockerfile: Dockerfile.phase4
+    profiles: [phase4]
+    command: [uvicorn, apps.catalog_api.main:app, --host, 0.0.0.0, --port, "8000"]
+    environment:
+      CATALOG_CSV: /inputs/articles.csv
+    ports:
+      - "127.0.0.1:8004:8000"
+    volumes:
+      - ./tests/fixtures/phase1/articles.csv:/inputs/articles.csv:ro
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  worker:
+    image: ecommerce-phase4:local
+    profiles: [phase4]
+    env_file: .env
+    environment:
+      POSTGRES_HOST: postgres_phase4
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ecommerce_phase4
+    depends_on:
+      postgres_phase4:
+        condition: service_healthy
+      catalog_api:
+        condition: service_healthy
+    volumes:
+      - ./data/phase4:/workspace/ecommerce/data/phase4
+      - ./tests/fixtures:/workspace/ecommerce/tests/fixtures:ro
+      - phase4_ivy:/root/.ivy2
+
 volumes:
   postgres_data:
+  phase4_postgres_data:
+  phase4_ivy:

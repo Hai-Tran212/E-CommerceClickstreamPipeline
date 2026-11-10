@@ -116,11 +116,13 @@ def test_transient_http_recovers_then_reaches_completeness_gate(settings):
 
     # Stop deliberately at an independent SQL count expectation; HTTP did recover.
     settings.expected_rows["transactions"] = 1
-    with httpx.Client(
-        base_url="http://fixture", transport=httpx.MockTransport(respond)
-    ) as http:
-        with pytest.raises(ValueError, match="Incomplete transactions"):
-            run_workflow(settings, http=http)
+    with (
+        httpx.Client(
+            base_url="http://fixture", transport=httpx.MockTransport(respond)
+        ) as http,
+        pytest.raises(ValueError, match="Incomplete transactions"),
+    ):
+        run_workflow(settings, http=http)
     attempt = settings.root / "workflow/fixture/attempt-0001"
     audit = load_json(attempt / "http_requests.json")
     assert [row["status"] for row in audit["requests"]] == [503, 503, 200, 200]

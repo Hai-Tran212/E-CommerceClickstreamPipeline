@@ -1,0 +1,18 @@
+FROM eclipse-temurin:11.0.29_7-jre-jammy AS java
+FROM python:3.11.14-slim-bookworm
+COPY --from=java /opt/java/openjdk /opt/java/openjdk
+ENV JAVA_HOME=/opt/java/openjdk
+ENV PATH="/opt/pipeline-venv/bin:/opt/java/openjdk/bin:${PATH}"
+ENV UV_PROJECT_ENVIRONMENT=/opt/pipeline-venv
+ENV PYSPARK_PYTHON=/opt/pipeline-venv/bin/python
+ENV SPARK_LOCAL_IP=127.0.0.1
+RUN pip install --no-cache-dir uv==0.8.17
+WORKDIR /workspace/ecommerce
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --extra silver --no-install-project
+COPY apps ./apps
+COPY src ./src
+COPY scripts ./scripts
+COPY sql ./sql
+COPY config ./config
+CMD ["python", "-m", "scripts.phase4.run_pipeline", "--config", "config/phase4_sample.json"]
