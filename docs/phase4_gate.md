@@ -5,6 +5,10 @@ Verified on **2026-11-10** using local Docker Desktop, PostgreSQL 16, Python
 scheduler is Python's one-shot `sched` process. No Databricks job, VM deployment
 or full-data performance is claimed.
 
+A later [real H&M sample validation](real_sample_validation.md) also passed this
+pipeline with 1,000 source occurrences, 302 customers and 815 articles. Its input
+scope and independent evidence are separate from the synthetic gate below.
+
 `python -m scripts.phase4.verify_phase4` returned **PASSED**. Its immutable report
 is `data/phase4/verify-1c432c104d/gate.json`; `data/probes/phase4_latest.json`
 locates it. Runtime outputs remain Git-ignored. The verifier generates another

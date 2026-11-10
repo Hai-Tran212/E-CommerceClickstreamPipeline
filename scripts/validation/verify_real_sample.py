@@ -8,6 +8,7 @@ from decimal import Decimal, localcontext
 from itertools import islice
 from pathlib import Path, PureWindowsPath
 
+import httpx
 import pyarrow.parquet as pq
 
 from scripts.phase0.source_identity import source_id
@@ -56,9 +57,9 @@ def main():
         fields = tuple(expected_rows[0])
         assert Counter(
             tuple(row[field] for field in fields) for row in delivered
-        ) == Counter(
-            tuple(row[field] for field in fields) for row in expected_rows
-        ), f"Raw {source} fields changed across source/Bronze"
+        ) == Counter(tuple(row[field] for field in fields) for row in expected_rows), (
+            f"Raw {source} fields changed across source/Bronze"
+        )
         pages[source] = len(window["manifests"])
 
     completion = settings.root / "workflow" / settings.run_id / "completion.json"
@@ -68,6 +69,11 @@ def main():
     assert workflow["quality"]["accounting"]["quarantined_events"] == 0
     assert workflow["quality"]["accounting"]["identity_exception_deliveries"] == 0
     assert workflow["reconciliation"]["status"] == "PASSED"
+    response = httpx.get(f"{settings.catalog_base_url}/health", timeout=10)
+    response.raise_for_status()
+    health = response.json()
+    assert health["article_count"] == sample["counts"]["articles"]
+    assert health["snapshot_version"] == settings.catalog_version
     customers = {row["customer_id"] for row in csv_rows["customers"]}
     articles = {row["article_id"] for row in csv_rows["articles"]}
     with localcontext() as context:
@@ -208,12 +214,24 @@ def main():
         "business_date_start": sample["business_date_start"],
         "business_date_end": sample["business_date_end"],
         "bronze_raw_fields_equal": True,
+        "api_health": health,
         "pages": pages,
         "gold_rows": len(expected),
         "exact_sales_value": str(expected_total),
         "known_purchasing_customers": expected_known_customers,
         "quarantined_events": 0,
         "identity_exception_deliveries": 0,
+        "warnings": {
+            "article_description_completeness": workflow["quality"]["quality"][
+                "article_description_completeness"
+            ],
+            "customer_age_warnings": workflow["quality"]["quality"][
+                "customer_age_warnings"
+            ],
+        },
+        "gold_runtime": load_json(Path(workflow["publication"]["gold_completion"]))[
+            "report"
+        ]["runtime"],
         "unknown": {
             name: str(value) if isinstance(value, Decimal) else value
             for name, value in expected_unknown.items()

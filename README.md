@@ -10,6 +10,12 @@ Vietnamese learning docs are at `docs/private/phase4/README.md`: six lessons wit
 paired solutions, a full function reference and eight runnable exercises. Like
 the earlier private curricula, they remain local and Git-ignored.
 
+A bounded **real H&M sample** also passed the existing SQL/API → Bronze → Silver
+→ Gold path: 1,000 real transaction occurrences, 302 customers and 815 articles.
+The independent check preserves all identities/payloads and exact Sales Value.
+See [the real-sample results and rerun commands](docs/real_sample_validation.md).
+This sample covers one historical day; full-dataset execution is still unverified.
+
 Phase 3 adds a Gold sales star with four dimensions, real Unknown members,
 per-join conservation checks, scoped Silver/Gold reconciliation and gated immutable
 Delta releases. Its SQL queries implement documented metrics and monthly article
@@ -32,8 +38,9 @@ and acquisition into local Bronze with verified files, completion manifests and
 independent SQL checkpoints. The source interfaces are simulators built from static
 snapshots. Replay is not CDC; customer timestamps do not establish real change history.
 
-The verified path uses three fixtures per source. Full-dataset replay has not been
-benchmarked. Business validation and accepted-event deduplication belong to Silver.
+The Phase 1 fixture path uses small synthetic inputs; the separate real-sample
+check is described above. Full-dataset replay has not been benchmarked. Business
+validation and accepted-event deduplication belong to Silver.
 
 Read the Vietnamese [file graph and logic guide](docs/phase1_architecture.md),
 [source contract](docs/source_contract.md), and [constraint boundary](docs/source_constraints.md).
