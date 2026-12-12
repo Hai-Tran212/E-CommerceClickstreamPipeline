@@ -55,13 +55,14 @@ try {
     }
     # Audit is publication-wide and is intentionally disconnected from sales slicers.
     $command=$connection.CreateCommand()
-    $command.CommandText='EVALUATE ROW("Quarantined", [Quarantined Events], "Rate", [Quarantine Rate], "MissingDescription", [Catalog Missing Description Rate], "Published", [Published Release])'
+    $command.CommandText='EVALUATE ROW("Quarantined", [Quarantined Events], "Rate", [Quarantine Rate], "MissingDescription", [Catalog Missing Description Rate], "Published", [Published Release], "CompletionChecksum", SELECTEDVALUE(pipeline_audit[gold_completion_sha256]), "PublishedAt", SELECTEDVALUE(pipeline_audit[published_at_utc]))'
     $reader=$command.ExecuteReader()
     $reader.Read()|Out-Null
     $audit=@{}
     for ($i=0; $i -lt $reader.FieldCount; $i++) { $audit[$reader.GetName($i).Trim('[',']')]=$reader.GetValue($i) }
     $reader.Close()
     if ($audit.Quarantined -ne 1 -or [Math]::Abs([double]$audit.Rate-1/6) -gt 1e-12 -or [Math]::Abs([double]$audit.MissingDescription-1/3) -gt 1e-12 -or $audit.Published -ne 'larger-001') { throw 'Audit measures failed independent expectations.' }
+    if ($audit.CompletionChecksum -ne $reference.publication.gold_completion_sha256 -or $audit.PublishedAt -ne $reference.publication.published_at) { throw 'Power BI and SQL reference different publication snapshots.' }
 } finally { $connection.Close() }
 $results | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $DataRoot 'power_bi_checks.json') -Encoding utf8
 $results | Export-Csv -LiteralPath (Join-Path $DataRoot 'power_bi_checks.csv') -NoTypeInformation -Encoding utf8

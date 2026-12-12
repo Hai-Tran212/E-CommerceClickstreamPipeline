@@ -1,0 +1,1834 @@
+{
+  "status": "PASSED",
+  "started_at_utc": "2026-12-12T08:02:29.427517+00:00",
+  "completed_at_utc": "2026-12-12T08:05:38.314970+00:00",
+  "scope": "Fresh local synthetic fixture; read-only source lineage; isolated injected failures",
+  "publication": {
+    "status": "COMPLETED",
+    "run_id": "larger-001",
+    "published_at": "2026-12-12T08:01:38.700214+00:00",
+    "gold_completion": "/workspace/ecommerce/data/phase4/lab/warehouse/gold/larger-001/completion.json",
+    "gold_completion_sha256": "5831614f7bcd1cf430cfe6b8622a0e6f7451ef68ddfca3a476a7fc6009771b33",
+    "availability_window_end": "2026-10-29T23:59:59+00:00",
+    "source_version": "phase4-fixture-v1",
+    "totals": {
+      "rows": 5,
+      "value": "40.000000000000000000000"
+    }
+  },
+  "traces": [
+    {
+      "source_row_number": 0,
+      "source_version": "phase4-fixture-v1",
+      "logical_file": "transactions.csv",
+      "source_record_id": "ffbf51e3f68214b673044b56b3fbf625f742a7370167f7efaa4361f32849863f",
+      "source_payload": {
+        "t_dat": "2026-10-01",
+        "customer_id": "c1",
+        "article_id": "0007",
+        "price": "10.00",
+        "sales_channel_id": "1"
+      },
+      "sql_replay": {
+        "source_record_id": "ffbf51e3f68214b673044b56b3fbf625f742a7370167f7efaa4361f32849863f",
+        "t_dat": "2026-10-01",
+        "customer_id": "c1",
+        "article_id": "0007",
+        "price": "10.00",
+        "sales_channel_id": "1",
+        "source_file": "transactions.csv",
+        "source_row_number": 0,
+        "available_at": "2026-10-28 01:00:00+00:00",
+        "replay_batch_id": "phase4-fixture"
+      },
+      "bronze": [
+        {
+          "window_completion": "data/phase4/lab/bronze/transactions/sample-001/completion.json",
+          "manifest": "data/phase4/lab/bronze/transactions/sample-001/attempt-0001/batch-000002/manifest.json",
+          "data_file": "data/phase4/lab/bronze/transactions/sample-001/attempt-0001/batch-000002/part-000.parquet",
+          "record_index_in_file": 0,
+          "file_sha256": "94cffb9c7b76491729376d870124ef927b15913d1a8b3c56bfe0117994d1de62",
+          "payload": {
+            "source_record_id": "ffbf51e3f68214b673044b56b3fbf625f742a7370167f7efaa4361f32849863f",
+            "t_dat": "2026-10-01",
+            "customer_id": "c1",
+            "article_id": "0007",
+            "price": "10.00",
+            "sales_channel_id": "1",
+            "available_at": "2026-10-28T01:00:00+00:00",
+            "replay_batch_id": "phase4-fixture",
+            "source_file": "transactions.csv",
+            "source_row_number": 0,
+            "_run_id": "sample-001",
+            "_ingested_at": "2026-12-12T07:57:36.974907+00:00",
+            "_source": "source.sales_transactions",
+            "_source_file": "transactions.csv",
+            "_source_record_id": "ffbf51e3f68214b673044b56b3fbf625f742a7370167f7efaa4361f32849863f",
+            "_source_version": "phase4-fixture-v1",
+            "_schema_version": "1"
+          }
+        }
+      ],
+      "silver_completion": "data/phase4/lab/warehouse/silver/larger-001/completion.json",
+      "accepted_silver": [
+        {
+          "customer_id": "c1",
+          "article_id": "0007",
+          "source_record_id": "ffbf51e3f68214b673044b56b3fbf625f742a7370167f7efaa4361f32849863f",
+          "t_dat": "2026-10-01",
+          "price_raw": "10.00",
+          "sales_channel_id": "1",
+          "available_at": "2026-10-28T01:00:00+00:00",
+          "replay_batch_id": "phase4-fixture",
+          "source_file": "transactions.csv",
+          "_run_id": "sample-001",
+          "_ingested_at": "2026-12-12T07:57:36.974907+00:00",
+          "_source": "source.sales_transactions",
+          "_source_file": "transactions.csv",
+          "_source_record_id": "ffbf51e3f68214b673044b56b3fbf625f742a7370167f7efaa4361f32849863f",
+          "_source_version": "phase4-fixture-v1",
+          "_schema_version": "1",
+          "source_row_number": 0,
+          "_bronze_file": "file:///workspace/ecommerce/data/phase4/lab/bronze/transactions/sample-001/attempt-0001/batch-000002/part-000.parquet",
+          "_row_offset": 0,
+          "_ingested_at_utc": "2026-12-12 07:57:36.974907",
+          "_delivery_count": 1,
+          "transaction_date": "2026-10-01",
+          "price": "10.000000000000000000000",
+          "available_at_utc": "2026-10-28 01:00:00",
+          "violation_reasons": [],
+          "prod_name": "Practice Coat",
+          "detail_desc": "A synthetic coat",
+          "product_type_no": "001",
+          "product_type_name": "Coat",
+          "product_group_name": "Garment",
+          "garment_group_no": "01",
+          "colour_group_code": "01",
+          "_catalog_found": true,
+          "_customer_found": true,
+          "catalog_match_status": "MATCHED",
+          "customer_match_status": "MATCHED",
+          "warning_reasons": []
+        }
+      ],
+      "quarantine": [],
+      "gold_completion": "/workspace/ecommerce/data/phase4/lab/warehouse/gold/larger-001/completion.json",
+      "gold_fact": [
+        {
+          "source_record_id": "ffbf51e3f68214b673044b56b3fbf625f742a7370167f7efaa4361f32849863f",
+          "date_key": 20261001,
+          "customer_key": 1,
+          "article_key": 1,
+          "channel_key": 1,
+          "customer_id": "c1",
+          "article_id": "0007",
+          "sales_channel_id": "1",
+          "transaction_date": "2026-10-01",
+          "_source_version": "phase4-fixture-v1",
+          "_source_file": "transactions.csv",
+          "_source_record_id": "ffbf51e3f68214b673044b56b3fbf625f742a7370167f7efaa4361f32849863f",
+          "transaction_count": 1,
+          "sales_value": "10.000000000000000000000"
+        }
+      ],
+      "report_contribution": {
+        "transaction_lines": 1,
+        "sales_value": "10.000000000000000000000",
+        "context": "All dates/articles/channels; published fixture population"
+      }
+    },
+    {
+      "source_row_number": 3,
+      "source_version": "phase4-fixture-v1",
+      "logical_file": "transactions.csv",
+      "source_record_id": "e11f44a9139ae56ad460fc8b5a2b5ee00a5c2401800c629d6012a8d144a7582b",
+      "source_payload": {
+        "t_dat": "2026-10-03",
+        "customer_id": "c1",
+        "article_id": "0999",
+        "price": "7.00",
+        "sales_channel_id": "2"
+      },
+      "sql_replay": {
+        "source_record_id": "e11f44a9139ae56ad460fc8b5a2b5ee00a5c2401800c629d6012a8d144a7582b",
+        "t_dat": "2026-10-03",
+        "customer_id": "c1",
+        "article_id": "0999",
+        "price": "7.00",
+        "sales_channel_id": "2",
+        "source_file": "transactions.csv",
+        "source_row_number": 3,
+        "available_at": "2026-10-29 01:00:00+00:00",
+        "replay_batch_id": "phase4-fixture"
+      },
+      "bronze": [
+        {
+          "window_completion": "data/phase4/lab/bronze/transactions/larger-001/completion.json",
+          "manifest": "data/phase4/lab/bronze/transactions/larger-001/attempt-0001/batch-000001/manifest.json",
+          "data_file": "data/phase4/lab/bronze/transactions/larger-001/attempt-0001/batch-000001/part-000.parquet",
+          "record_index_in_file": 2,
+          "file_sha256": "cd108a84f933a23828548ba0cbcc11ecb112e8ea141ca72a35e1af6904910462",
+          "payload": {
+            "source_record_id": "e11f44a9139ae56ad460fc8b5a2b5ee00a5c2401800c629d6012a8d144a7582b",
+            "t_dat": "2026-10-03",
+            "customer_id": "c1",
+            "article_id": "0999",
+            "price": "7.00",
+            "sales_channel_id": "2",
+            "available_at": "2026-10-29T01:00:00+00:00",
+            "replay_batch_id": "phase4-fixture",
+            "source_file": "transactions.csv",
+            "source_row_number": 3,
+            "_run_id": "larger-001",
+            "_ingested_at": "2026-12-12T07:59:41.129384+00:00",
+            "_source": "source.sales_transactions",
+            "_source_file": "transactions.csv",
+            "_source_record_id": "e11f44a9139ae56ad460fc8b5a2b5ee00a5c2401800c629d6012a8d144a7582b",
+            "_source_version": "phase4-fixture-v1",
+            "_schema_version": "1"
+          }
+        }
+      ],
+      "silver_completion": "data/phase4/lab/warehouse/silver/larger-001/completion.json",
+      "accepted_silver": [
+        {
+          "customer_id": "c1",
+          "article_id": "0999",
+          "source_record_id": "e11f44a9139ae56ad460fc8b5a2b5ee00a5c2401800c629d6012a8d144a7582b",
+          "t_dat": "2026-10-03",
+          "price_raw": "7.00",
+          "sales_channel_id": "2",
+          "available_at": "2026-10-29T01:00:00+00:00",
+          "replay_batch_id": "phase4-fixture",
+          "source_file": "transactions.csv",
+          "_run_id": "larger-001",
+          "_ingested_at": "2026-12-12T07:59:41.129384+00:00",
+          "_source": "source.sales_transactions",
+          "_source_file": "transactions.csv",
+          "_source_record_id": "e11f44a9139ae56ad460fc8b5a2b5ee00a5c2401800c629d6012a8d144a7582b",
+          "_source_version": "phase4-fixture-v1",
+          "_schema_version": "1",
+          "source_row_number": 3,
+          "_bronze_file": "file:///workspace/ecommerce/data/phase4/lab/bronze/transactions/larger-001/attempt-0001/batch-000001/part-000.parquet",
+          "_row_offset": 3,
+          "_ingested_at_utc": "2026-12-12 07:59:41.129384",
+          "_delivery_count": 1,
+          "transaction_date": "2026-10-03",
+          "price": "7.000000000000000000000",
+          "available_at_utc": "2026-10-29 01:00:00",
+          "violation_reasons": [],
+          "prod_name": null,
+          "detail_desc": null,
+          "product_type_no": null,
+          "product_type_name": null,
+          "product_group_name": null,
+          "garment_group_no": null,
+          "colour_group_code": null,
+          "_catalog_found": null,
+          "_customer_found": true,
+          "catalog_match_status": "MISSING_CATALOG",
+          "customer_match_status": "MATCHED",
+          "warning_reasons": [
+            "MISSING_ARTICLE_LOOKUP"
+          ]
+        }
+      ],
+      "quarantine": [],
+      "gold_completion": "/workspace/ecommerce/data/phase4/lab/warehouse/gold/larger-001/completion.json",
+      "gold_fact": [
+        {
+          "source_record_id": "e11f44a9139ae56ad460fc8b5a2b5ee00a5c2401800c629d6012a8d144a7582b",
+          "date_key": 20261003,
+          "customer_key": 1,
+          "article_key": -1,
+          "channel_key": 2,
+          "customer_id": "c1",
+          "article_id": "0999",
+          "sales_channel_id": "2",
+          "transaction_date": "2026-10-03",
+          "_source_version": "phase4-fixture-v1",
+          "_source_file": "transactions.csv",
+          "_source_record_id": "e11f44a9139ae56ad460fc8b5a2b5ee00a5c2401800c629d6012a8d144a7582b",
+          "transaction_count": 1,
+          "sales_value": "7.000000000000000000000"
+        }
+      ],
+      "report_contribution": {
+        "transaction_lines": 1,
+        "sales_value": "7.000000000000000000000",
+        "context": "All dates/articles/channels; published fixture population"
+      }
+    },
+    {
+      "source_row_number": 4,
+      "source_version": "phase4-fixture-v1",
+      "logical_file": "transactions.csv",
+      "source_record_id": "70bc2d22e769fd0cdbf1bf14c8dd2c331ab0374f3dc0dfe938778fee290c0829",
+      "source_payload": {
+        "t_dat": "2026-10-03",
+        "customer_id": "c2",
+        "article_id": "0007",
+        "price": "-5.00",
+        "sales_channel_id": "1"
+      },
+      "sql_replay": {
+        "source_record_id": "70bc2d22e769fd0cdbf1bf14c8dd2c331ab0374f3dc0dfe938778fee290c0829",
+        "t_dat": "2026-10-03",
+        "customer_id": "c2",
+        "article_id": "0007",
+        "price": "-5.00",
+        "sales_channel_id": "1",
+        "source_file": "transactions.csv",
+        "source_row_number": 4,
+        "available_at": "2026-10-29 01:00:00+00:00",
+        "replay_batch_id": "phase4-fixture"
+      },
+      "bronze": [
+        {
+          "window_completion": "data/phase4/lab/bronze/transactions/larger-001/completion.json",
+          "manifest": "data/phase4/lab/bronze/transactions/larger-001/attempt-0001/batch-000001/manifest.json",
+          "data_file": "data/phase4/lab/bronze/transactions/larger-001/attempt-0001/batch-000001/part-000.parquet",
+          "record_index_in_file": 0,
+          "file_sha256": "cd108a84f933a23828548ba0cbcc11ecb112e8ea141ca72a35e1af6904910462",
+          "payload": {
+            "source_record_id": "70bc2d22e769fd0cdbf1bf14c8dd2c331ab0374f3dc0dfe938778fee290c0829",
+            "t_dat": "2026-10-03",
+            "customer_id": "c2",
+            "article_id": "0007",
+            "price": "-5.00",
+            "sales_channel_id": "1",
+            "available_at": "2026-10-29T01:00:00+00:00",
+            "replay_batch_id": "phase4-fixture",
+            "source_file": "transactions.csv",
+            "source_row_number": 4,
+            "_run_id": "larger-001",
+            "_ingested_at": "2026-12-12T07:59:41.129369+00:00",
+            "_source": "source.sales_transactions",
+            "_source_file": "transactions.csv",
+            "_source_record_id": "70bc2d22e769fd0cdbf1bf14c8dd2c331ab0374f3dc0dfe938778fee290c0829",
+            "_source_version": "phase4-fixture-v1",
+            "_schema_version": "1"
+          }
+        }
+      ],
+      "silver_completion": "data/phase4/lab/warehouse/silver/larger-001/completion.json",
+      "accepted_silver": [],
+      "quarantine": [
+        {
+          "source_record_id": "70bc2d22e769fd0cdbf1bf14c8dd2c331ab0374f3dc0dfe938778fee290c0829",
+          "t_dat": "2026-10-03",
+          "customer_id": "c2",
+          "article_id": "0007",
+          "price_raw": "-5.00",
+          "sales_channel_id": "1",
+          "available_at": "2026-10-29T01:00:00+00:00",
+          "replay_batch_id": "phase4-fixture",
+          "source_file": "transactions.csv",
+          "_run_id": "larger-001",
+          "_ingested_at": "2026-12-12T07:59:41.129369+00:00",
+          "_source": "source.sales_transactions",
+          "_source_file": "transactions.csv",
+          "_source_record_id": "70bc2d22e769fd0cdbf1bf14c8dd2c331ab0374f3dc0dfe938778fee290c0829",
+          "_source_version": "phase4-fixture-v1",
+          "_schema_version": "1",
+          "source_row_number": 4,
+          "_bronze_file": "file:///workspace/ecommerce/data/phase4/lab/bronze/transactions/larger-001/attempt-0001/batch-000001/part-000.parquet",
+          "_row_offset": 4,
+          "_ingested_at_utc": "2026-12-12 07:59:41.129369",
+          "_delivery_count": 1,
+          "transaction_date": "2026-10-03",
+          "price": "-5.000000000000000000000",
+          "available_at_utc": "2026-10-29 01:00:00",
+          "violation_reasons": [
+            "NEGATIVE_PRICE"
+          ]
+        }
+      ],
+      "gold_completion": "/workspace/ecommerce/data/phase4/lab/warehouse/gold/larger-001/completion.json",
+      "gold_fact": [],
+      "report_contribution": {
+        "transaction_lines": 0,
+        "sales_value": "0",
+        "context": "All dates/articles/channels; published fixture population"
+      }
+    },
+    {
+      "source_row_number": 5,
+      "source_version": "phase4-fixture-v1",
+      "logical_file": "transactions.csv",
+      "source_record_id": "91e569169778394fe744bd54e40cefce3a2d475f41a567b44e66feddacf39594",
+      "source_payload": {
+        "t_dat": "2026-10-03",
+        "customer_id": "c999",
+        "article_id": "0008",
+        "price": "8.00",
+        "sales_channel_id": "1"
+      },
+      "sql_replay": {
+        "source_record_id": "91e569169778394fe744bd54e40cefce3a2d475f41a567b44e66feddacf39594",
+        "t_dat": "2026-10-03",
+        "customer_id": "c999",
+        "article_id": "0008",
+        "price": "8.00",
+        "sales_channel_id": "1",
+        "source_file": "transactions.csv",
+        "source_row_number": 5,
+        "available_at": "2026-10-29 01:00:00+00:00",
+        "replay_batch_id": "phase4-fixture"
+      },
+      "bronze": [
+        {
+          "window_completion": "data/phase4/lab/bronze/transactions/larger-001/completion.json",
+          "manifest": "data/phase4/lab/bronze/transactions/larger-001/attempt-0001/batch-000001/manifest.json",
+          "data_file": "data/phase4/lab/bronze/transactions/larger-001/attempt-0001/batch-000001/part-000.parquet",
+          "record_index_in_file": 1,
+          "file_sha256": "cd108a84f933a23828548ba0cbcc11ecb112e8ea141ca72a35e1af6904910462",
+          "payload": {
+            "source_record_id": "91e569169778394fe744bd54e40cefce3a2d475f41a567b44e66feddacf39594",
+            "t_dat": "2026-10-03",
+            "customer_id": "c999",
+            "article_id": "0008",
+            "price": "8.00",
+            "sales_channel_id": "1",
+            "available_at": "2026-10-29T01:00:00+00:00",
+            "replay_batch_id": "phase4-fixture",
+            "source_file": "transactions.csv",
+            "source_row_number": 5,
+            "_run_id": "larger-001",
+            "_ingested_at": "2026-12-12T07:59:41.129379+00:00",
+            "_source": "source.sales_transactions",
+            "_source_file": "transactions.csv",
+            "_source_record_id": "91e569169778394fe744bd54e40cefce3a2d475f41a567b44e66feddacf39594",
+            "_source_version": "phase4-fixture-v1",
+            "_schema_version": "1"
+          }
+        }
+      ],
+      "silver_completion": "data/phase4/lab/warehouse/silver/larger-001/completion.json",
+      "accepted_silver": [
+        {
+          "customer_id": "c999",
+          "article_id": "0008",
+          "source_record_id": "91e569169778394fe744bd54e40cefce3a2d475f41a567b44e66feddacf39594",
+          "t_dat": "2026-10-03",
+          "price_raw": "8.00",
+          "sales_channel_id": "1",
+          "available_at": "2026-10-29T01:00:00+00:00",
+          "replay_batch_id": "phase4-fixture",
+          "source_file": "transactions.csv",
+          "_run_id": "larger-001",
+          "_ingested_at": "2026-12-12T07:59:41.129379+00:00",
+          "_source": "source.sales_transactions",
+          "_source_file": "transactions.csv",
+          "_source_record_id": "91e569169778394fe744bd54e40cefce3a2d475f41a567b44e66feddacf39594",
+          "_source_version": "phase4-fixture-v1",
+          "_schema_version": "1",
+          "source_row_number": 5,
+          "_bronze_file": "file:///workspace/ecommerce/data/phase4/lab/bronze/transactions/larger-001/attempt-0001/batch-000001/part-000.parquet",
+          "_row_offset": 5,
+          "_ingested_at_utc": "2026-12-12 07:59:41.129379",
+          "_delivery_count": 1,
+          "transaction_date": "2026-10-03",
+          "price": "8.000000000000000000000",
+          "available_at_utc": "2026-10-29 01:00:00",
+          "violation_reasons": [],
+          "prod_name": "Practice Shirt",
+          "detail_desc": "",
+          "product_type_no": "002",
+          "product_type_name": "Shirt",
+          "product_group_name": "Garment",
+          "garment_group_no": "01",
+          "colour_group_code": "02",
+          "_catalog_found": true,
+          "_customer_found": null,
+          "catalog_match_status": "MATCHED",
+          "customer_match_status": "MISSING_CUSTOMER",
+          "warning_reasons": [
+            "MISSING_CUSTOMER_LOOKUP",
+            "MISSING_DETAIL_DESC"
+          ]
+        }
+      ],
+      "quarantine": [],
+      "gold_completion": "/workspace/ecommerce/data/phase4/lab/warehouse/gold/larger-001/completion.json",
+      "gold_fact": [
+        {
+          "source_record_id": "91e569169778394fe744bd54e40cefce3a2d475f41a567b44e66feddacf39594",
+          "date_key": 20261003,
+          "customer_key": -1,
+          "article_key": 2,
+          "channel_key": 1,
+          "customer_id": "c999",
+          "article_id": "0008",
+          "sales_channel_id": "1",
+          "transaction_date": "2026-10-03",
+          "_source_version": "phase4-fixture-v1",
+          "_source_file": "transactions.csv",
+          "_source_record_id": "91e569169778394fe744bd54e40cefce3a2d475f41a567b44e66feddacf39594",
+          "transaction_count": 1,
+          "sales_value": "8.000000000000000000000"
+        }
+      ],
+      "report_contribution": {
+        "transaction_lines": 1,
+        "sales_value": "8.000000000000000000000",
+        "context": "All dates/articles/channels; published fixture population"
+      }
+    }
+  ],
+  "retry": {
+    "same_completion": true,
+    "checkpoint_unchanged": true,
+    "publication_unchanged": true,
+    "event_population_and_values_unchanged": true
+  },
+  "arrival_failure": {
+    "status": "PASSED",
+    "experiment": "Controlled incorrect arrival expectation",
+    "expected_articles": 4,
+    "actual_articles": 3,
+    "failed_task": "input_gate",
+    "latest_attempt": "/workspace/ecommerce/data/phase4/phase5-report-demo/workflow/blocked-arrival-demo/attempt-0001/status.json",
+    "trusted_publication_unchanged": true,
+    "trusted_run": "larger-001",
+    "trusted_rows": 5,
+    "trusted_value": "40.000000000000000000000",
+    "scope": "Isolated environment with a copy of the existing trusted pointer; main lab state untouched"
+  },
+  "arrival_recovery": {
+    "run_id": "arrival-recovered",
+    "status": "COMPLETED",
+    "publication": {
+      "status": "COMPLETED",
+      "run_id": "arrival-recovered",
+      "published_at": "2026-12-12T08:04:35.960737+00:00",
+      "gold_completion": "/workspace/ecommerce/data/phase4/phase5-report-demo/warehouse/gold/arrival-recovered/completion.json",
+      "gold_completion_sha256": "6e71e3b80d154d6bcb0a92aedd87a351ca8b1e7a521aaa969d7aa296ba43f45e",
+      "availability_window_end": "2026-10-29T23:59:59+00:00",
+      "source_version": "phase4-fixture-v1",
+      "totals": {
+        "rows": 5,
+        "value": "40.000000000000000000000"
+      }
+    },
+    "ids_and_values_match_trusted_population": true
+  },
+  "model_failure": {
+    "reconciliation": {
+      "status": "FAILED",
+      "checked_at": "2026-12-12T08:04:45.551306+00:00",
+      "scope": {
+        "contract": "phase3-v1",
+        "key_lifecycle": "complete_star_rebuild",
+        "silver_completion": "/workspace/ecommerce/data/phase4/lab/warehouse/silver/larger-001/completion.json",
+        "silver_completion_sha256": "4ef17ee03f3a42418a640ec99ce5754a67a2deb9a9ad9b27b13d8d828ce7f537",
+        "silver_run_id": "larger-001",
+        "silver_input_plan": {
+          "contract": "phase2-v1",
+          "evidence": [
+            {
+              "path": "/workspace/ecommerce/data/phase4/lab/bronze/transactions/sample-001/completion.json",
+              "sha256": "0168d9643d8f52ac62ef24e02bc275fbd1ae73e1d470b714885e69df89efa47f"
+            },
+            {
+              "path": "/workspace/ecommerce/data/phase4/lab/bronze/transactions/larger-001/completion.json",
+              "sha256": "5d1d0eae09831ea2e602f2ac2851f8d8bd095e2c311b2a375c6428f4e486ac98"
+            },
+            {
+              "path": "/workspace/ecommerce/data/phase4/lab/bronze/transactions/sample-001/attempt-0001/batch-000001/manifest.json",
+              "sha256": "ab3d559e86e373be8890a777f49468005ef940c03179553361f24e0cb1724c13"
+            },
+            {
+              "path": "/workspace/ecommerce/data/phase4/lab/bronze/transactions/sample-001/attempt-0001/batch-000002/manifest.json",
+              "sha256": "eca768b2da462d0eae0c37a197009d8505b792cca07ed69f46678a0325e04ca8"
+            },
+            {
+              "path": "/workspace/ecommerce/data/phase4/lab/bronze/transactions/larger-001/attempt-0001/batch-000001/manifest.json",
+              "sha256": "5c9a1f583653a16b7a2649ddc63047f8e6f2f298da9b8f844e0a8a290d6f6d8f"
+            },
+            {
+              "path": "/workspace/ecommerce/data/phase4/lab/bronze/customers/larger-001/completion.json",
+              "sha256": "3f736c6d73818f5cb739dff523935313813922ea3f884d6f94c17c7a528743e0"
+            },
+            {
+              "path": "/workspace/ecommerce/data/phase4/lab/bronze/customers/larger-001/attempt-0001/batch-000001/manifest.json",
+              "sha256": "c575fd10b561b1060ef2de5ba16ea61e716b75de109229f630cdb8f39c0bb41d"
+            },
+            {
+              "path": "/workspace/ecommerce/data/phase4/lab/bronze/articles/larger-001/completion.json",
+              "sha256": "987537147ac8a37f1e6440932b547b465dbaaaf30cbb00a520ae933ddc19f641"
+            },
+            {
+              "path": "/workspace/ecommerce/data/phase4/lab/bronze/articles/larger-001/attempt-0001/batch-000001/manifest.json",
+              "sha256": "ca3f13177555c3010aaa58dd0d9bf395ff513f54b89a67428a09f603a8e0a5f3"
+            }
+          ],
+          "sha256": "fec49f5c2151ef014fcb4f099084f6de81122a7007077a10931bdeb235d353b8"
+        },
+        "tables": {
+          "sales": {
+            "path": "/workspace/ecommerce/data/phase4/lab/warehouse/silver/larger-001/attempt-0001/sales",
+            "version": 0
+          },
+          "articles": {
+            "path": "/workspace/ecommerce/data/phase4/lab/warehouse/silver/larger-001/attempt-0001/articles",
+            "version": 0
+          },
+          "customers": {
+            "path": "/workspace/ecommerce/data/phase4/lab/warehouse/silver/larger-001/attempt-0001/customers",
+            "version": 0
+          }
+        }
+      },
+      "transaction_source_versions": [
+        "phase4-fixture-v1"
+      ],
+      "silver": {
+        "rows": 5,
+        "value": "40.000000000000000000000"
+      },
+      "gold": {
+        "rows": 4,
+        "value": "33.000000000000000000000"
+      },
+      "row_difference": 1,
+      "value_difference": "7.000000000000000000000",
+      "missing_ids": {
+        "count": 1,
+        "sample": [
+          {
+            "source_record_id": "e11f44a9139ae56ad460fc8b5a2b5ee00a5c2401800c629d6012a8d144a7582b"
+          }
+        ]
+      },
+      "extra_ids": {
+        "count": 0,
+        "sample": []
+      },
+      "changed_events": {
+        "count": 1,
+        "sample": [
+          {
+            "source_record_id": "e11f44a9139ae56ad460fc8b5a2b5ee00a5c2401800c629d6012a8d144a7582b",
+            "transaction_date": "2026-10-03",
+            "customer_id": "c1",
+            "article_id": "0999",
+            "sales_channel_id": "2",
+            "sales_value": "7.000000000000000000000"
+          }
+        ]
+      },
+      "silver_key_defects": {
+        "blank": 0,
+        "duplicate_groups": 0
+      },
+      "gold_key_defects": {
+        "blank": 0,
+        "duplicate_groups": 0
+      },
+      "invalid_transaction_count": 0
+    },
+    "failed_completion_absent": true,
+    "same_date_other_event_survives": "91e569169778394fe744bd54e40cefce3a2d475f41a567b44e66feddacf39594",
+    "root_cause": "Inner article join removes missing lookup, not a date-window exclusion",
+    "recovery_attempt": 2,
+    "recovery_ids_and_values_match": true
+  },
+  "trusted_lab_pointer_and_completion_unchanged": true,
+  "handoff": {
+    "source_base_commit": "e9b381b863d6ad0300fcf2c40f15b4c6f849a0bf",
+    "candidate_file_sha256": {
+      "docker-compose.handoff.yaml": "abafd5f10538fa9170dcba0de6dd93137d722763fb52315132b193494c171d97",
+      "scripts/phase6/prepare_local_env.ps1": "05d53cbf9ee37b374463f1fee6e3a3aa042f7c931d2117394d12f86295682519",
+      "scripts/phase6/verify_handoff.py": "346ee8f4c58ad6b2779ee7448055cf29ae40352d86fe992f68481a40f4bf10c3",
+      "scripts/phase5/validate_power_bi.ps1": "207e0066c17570f2a2bfd1c3454b64bb0d45d8b9abe6f14ed0ed8491c911e5f1"
+    },
+    "method": "Fresh GitHub clone at the base commit plus these candidate Phase 6 files; no existing env, database or generated outputs copied. Verifier executed through stdin in the built runtime.",
+    "credentials": "Three independently generated local passwords; values not recorded",
+    "docker_dependency_cache_reused": true,
+    "database_or_pipeline_state_reused": false,
+    "runtime": {
+      "Image": "sha256:cb8d21b622895b8288f1dbb2cd0eac86f2d5e2fdfc79aa4bcd884341a8d2bf06",
+      "Compose": "2.40.0-desktop.1",
+      "PublishedHostPorts": {},
+      "SeparateProject": "ecommerce-handoff-20261212"
+    },
+    "api_health": {
+      "status": "ok",
+      "snapshot_version": "120e6d51ae08b06c08428a4aa60de002e6bbf7a297c3bebd0c15491cb59d08fb",
+      "article_count": 3
+    },
+    "workflow_steps": [
+      {
+        "run": "sample-001",
+        "status": "COMPLETED",
+        "totals": {
+          "rows": 3,
+          "value": "25.000000000000000000000"
+        },
+        "started_at_utc": "2026-12-12T07:57:35.363054+00:00",
+        "published_at_utc": "2026-12-12T07:59:38.467092+00:00",
+        "seconds_between_recorded_task_events": 123.104,
+        "task_count": 9,
+        "accounting": {
+          "transaction_deliveries": 3,
+          "safe_distinct_events": 3,
+          "extra_safe_retry_deliveries": 0,
+          "identity_exception_deliveries": 0,
+          "accepted_events": 3,
+          "quarantined_events": 0,
+          "conflicting_event_ids": 0
+        }
+      },
+      {
+        "run": "larger-001",
+        "status": "COMPLETED",
+        "totals": {
+          "rows": 5,
+          "value": "40.000000000000000000000"
+        },
+        "started_at_utc": "2026-12-12T07:59:41.030723+00:00",
+        "published_at_utc": "2026-12-12T08:01:38.738771+00:00",
+        "seconds_between_recorded_task_events": 117.708,
+        "task_count": 9,
+        "accounting": {
+          "transaction_deliveries": 6,
+          "safe_distinct_events": 6,
+          "extra_safe_retry_deliveries": 0,
+          "identity_exception_deliveries": 0,
+          "accepted_events": 5,
+          "quarantined_events": 1,
+          "conflicting_event_ids": 0
+        }
+      }
+    ],
+    "bootstrap_safety": {
+      "ThreeIndependentNonemptyPasswords": true,
+      "ExistingEnvOverwriteRejected": true,
+      "ExistingEnvUnchanged": true,
+      "SecretValuesRecorded": false
+    },
+    "report": {
+      "data_root": "Fresh checkout's own exported CSV directory; parameter set in its copied TMDL before opening",
+      "comparisons": 100,
+      "passed": 100,
+      "failed": 0,
+      "actual_publication": {
+        "CompletionChecksum": "5831614f7bcd1cf430cfe6b8622a0e6f7451ef68ddfca3a476a7fc6009771b33",
+        "PublishedAt": "2026-12-12T08:01:38.700214+00:00",
+        "LatestStatus": "COMPLETED"
+      },
+      "negative_publication_check": {
+        "IdenticalMetricValuesWithWrongPublicationRejected": true,
+        "ExpectedMessage": "Power BI and SQL reference different publication snapshots."
+      },
+      "metric_comparisons": [
+        {
+          "Case": "Overall",
+          "Metric": "transaction_lines",
+          "Publication": "larger-001",
+          "Filters": "TRUE; TRUE",
+          "SQL": 5,
+          "DAX": 5,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Overall",
+          "Metric": "sales_value",
+          "Publication": "larger-001",
+          "Filters": "TRUE; TRUE",
+          "SQL": "40.000000000000000000000",
+          "DAX": 40,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Overall",
+          "Metric": "known_customers",
+          "Publication": "larger-001",
+          "Filters": "TRUE; TRUE",
+          "SQL": 2,
+          "DAX": 2,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Overall",
+          "Metric": "average_line_value",
+          "Publication": "larger-001",
+          "Filters": "TRUE; TRUE",
+          "SQL": "8.00000000000000000000000000000",
+          "DAX": 8,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Overall",
+          "Metric": "unknown_article_lines",
+          "Publication": "larger-001",
+          "Filters": "TRUE; TRUE",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Overall",
+          "Metric": "unknown_article_rate",
+          "Publication": "larger-001",
+          "Filters": "TRUE; TRUE",
+          "SQL": 0.2,
+          "DAX": 0.2,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Overall",
+          "Metric": "channel_share",
+          "Publication": "larger-001",
+          "Filters": "TRUE; TRUE",
+          "SQL": "1.000000000000000000",
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Overall",
+          "Metric": "repeat_customers",
+          "Publication": "larger-001",
+          "Filters": "TRUE; TRUE",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Overall",
+          "Metric": "repeat_customer_rate",
+          "Publication": "larger-001",
+          "Filters": "TRUE; TRUE",
+          "SQL": 0.5,
+          "DAX": 0.5,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Overall",
+          "Metric": "unknown_customer_lines",
+          "Publication": "larger-001",
+          "Filters": "TRUE; TRUE",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0007",
+          "Metric": "transaction_lines",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0007'; TRUE",
+          "SQL": 2,
+          "DAX": 2,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0007",
+          "Metric": "sales_value",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0007'; TRUE",
+          "SQL": "20.000000000000000000000",
+          "DAX": 20,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0007",
+          "Metric": "known_customers",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0007'; TRUE",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0007",
+          "Metric": "average_line_value",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0007'; TRUE",
+          "SQL": "10.00000000000000000000000000000",
+          "DAX": 10,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0007",
+          "Metric": "unknown_article_lines",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0007'; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0007",
+          "Metric": "unknown_article_rate",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0007'; TRUE",
+          "SQL": 0.0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0007",
+          "Metric": "channel_share",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0007'; TRUE",
+          "SQL": "1.000000000000000000",
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0007",
+          "Metric": "repeat_customers",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0007'; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0007",
+          "Metric": "repeat_customer_rate",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0007'; TRUE",
+          "SQL": 0.0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0007",
+          "Metric": "unknown_customer_lines",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0007'; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008",
+          "Metric": "transaction_lines",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; TRUE",
+          "SQL": 2,
+          "DAX": 2,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008",
+          "Metric": "sales_value",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; TRUE",
+          "SQL": "13.000000000000000000000",
+          "DAX": 13,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008",
+          "Metric": "known_customers",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; TRUE",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008",
+          "Metric": "average_line_value",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; TRUE",
+          "SQL": "6.50000000000000000000000000000",
+          "DAX": 6.5,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008",
+          "Metric": "unknown_article_lines",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008",
+          "Metric": "unknown_article_rate",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; TRUE",
+          "SQL": 0.0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008",
+          "Metric": "channel_share",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; TRUE",
+          "SQL": "1.000000000000000000",
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008",
+          "Metric": "repeat_customers",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008",
+          "Metric": "repeat_customer_rate",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; TRUE",
+          "SQL": 0.0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008",
+          "Metric": "unknown_customer_lines",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; TRUE",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Unknown article",
+          "Metric": "transaction_lines",
+          "Publication": "larger-001",
+          "Filters": "article_key = -1; TRUE",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Unknown article",
+          "Metric": "sales_value",
+          "Publication": "larger-001",
+          "Filters": "article_key = -1; TRUE",
+          "SQL": "7.000000000000000000000",
+          "DAX": 7,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Unknown article",
+          "Metric": "known_customers",
+          "Publication": "larger-001",
+          "Filters": "article_key = -1; TRUE",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Unknown article",
+          "Metric": "average_line_value",
+          "Publication": "larger-001",
+          "Filters": "article_key = -1; TRUE",
+          "SQL": "7.00000000000000000000000000000",
+          "DAX": 7,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Unknown article",
+          "Metric": "unknown_article_lines",
+          "Publication": "larger-001",
+          "Filters": "article_key = -1; TRUE",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Unknown article",
+          "Metric": "unknown_article_rate",
+          "Publication": "larger-001",
+          "Filters": "article_key = -1; TRUE",
+          "SQL": 1.0,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Unknown article",
+          "Metric": "channel_share",
+          "Publication": "larger-001",
+          "Filters": "article_key = -1; TRUE",
+          "SQL": "1.000000000000000000",
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Unknown article",
+          "Metric": "repeat_customers",
+          "Publication": "larger-001",
+          "Filters": "article_key = -1; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Unknown article",
+          "Metric": "repeat_customer_rate",
+          "Publication": "larger-001",
+          "Filters": "article_key = -1; TRUE",
+          "SQL": 0.0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Unknown article",
+          "Metric": "unknown_customer_lines",
+          "Publication": "larger-001",
+          "Filters": "article_key = -1; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 1",
+          "Metric": "transaction_lines",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 1",
+          "SQL": 3,
+          "DAX": 3,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 1",
+          "Metric": "sales_value",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 1",
+          "SQL": "28.000000000000000000000",
+          "DAX": 28,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 1",
+          "Metric": "known_customers",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 1",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 1",
+          "Metric": "average_line_value",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 1",
+          "SQL": "9.33333333333333333333333333333",
+          "DAX": 9.3333,
+          "Difference": 3.3333333334439885e-05,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 1",
+          "Metric": "unknown_article_lines",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 1",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 1",
+          "Metric": "unknown_article_rate",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 1",
+          "SQL": 0.0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 1",
+          "Metric": "channel_share",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 1",
+          "SQL": "0.700000000000000000",
+          "DAX": 0.7,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 1",
+          "Metric": "repeat_customers",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 1",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 1",
+          "Metric": "repeat_customer_rate",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 1",
+          "SQL": 0.0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 1",
+          "Metric": "unknown_customer_lines",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 1",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 2",
+          "Metric": "transaction_lines",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 2",
+          "SQL": 2,
+          "DAX": 2,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 2",
+          "Metric": "sales_value",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 2",
+          "SQL": "12.000000000000000000000",
+          "DAX": 12,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 2",
+          "Metric": "known_customers",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 2",
+          "SQL": 2,
+          "DAX": 2,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 2",
+          "Metric": "average_line_value",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 2",
+          "SQL": "6.00000000000000000000000000000",
+          "DAX": 6,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 2",
+          "Metric": "unknown_article_lines",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 2",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 2",
+          "Metric": "unknown_article_rate",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 2",
+          "SQL": 0.5,
+          "DAX": 0.5,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 2",
+          "Metric": "channel_share",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 2",
+          "SQL": "0.300000000000000000",
+          "DAX": 0.3,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 2",
+          "Metric": "repeat_customers",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 2",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 2",
+          "Metric": "repeat_customer_rate",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 2",
+          "SQL": 0.0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Channel 2",
+          "Metric": "unknown_customer_lines",
+          "Publication": "larger-001",
+          "Filters": "TRUE; channel_key = 2",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "October 3",
+          "Metric": "transaction_lines",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261003; TRUE",
+          "SQL": 2,
+          "DAX": 2,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "October 3",
+          "Metric": "sales_value",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261003; TRUE",
+          "SQL": "15.000000000000000000000",
+          "DAX": 15,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "October 3",
+          "Metric": "known_customers",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261003; TRUE",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "October 3",
+          "Metric": "average_line_value",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261003; TRUE",
+          "SQL": "7.50000000000000000000000000000",
+          "DAX": 7.5,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "October 3",
+          "Metric": "unknown_article_lines",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261003; TRUE",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "October 3",
+          "Metric": "unknown_article_rate",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261003; TRUE",
+          "SQL": 0.5,
+          "DAX": 0.5,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "October 3",
+          "Metric": "channel_share",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261003; TRUE",
+          "SQL": "1.000000000000000000",
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "October 3",
+          "Metric": "repeat_customers",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261003; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "October 3",
+          "Metric": "repeat_customer_rate",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261003; TRUE",
+          "SQL": 0.0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "October 3",
+          "Metric": "unknown_customer_lines",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261003; TRUE",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "One day",
+          "Metric": "transaction_lines",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261001; TRUE",
+          "SQL": 2,
+          "DAX": 2,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "One day",
+          "Metric": "sales_value",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261001; TRUE",
+          "SQL": "20.000000000000000000000",
+          "DAX": 20,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "One day",
+          "Metric": "known_customers",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261001; TRUE",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "One day",
+          "Metric": "average_line_value",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261001; TRUE",
+          "SQL": "10.00000000000000000000000000000",
+          "DAX": 10,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "One day",
+          "Metric": "unknown_article_lines",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261001; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "One day",
+          "Metric": "unknown_article_rate",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261001; TRUE",
+          "SQL": 0.0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "One day",
+          "Metric": "channel_share",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261001; TRUE",
+          "SQL": "1.000000000000000000",
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "One day",
+          "Metric": "repeat_customers",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261001; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "One day",
+          "Metric": "repeat_customer_rate",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261001; TRUE",
+          "SQL": 0.0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "One day",
+          "Metric": "unknown_customer_lines",
+          "Publication": "larger-001",
+          "Filters": "date_key = 20261001; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Empty",
+          "Metric": "transaction_lines",
+          "Publication": "larger-001",
+          "Filters": "article_id = 'missing-article'; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Empty",
+          "Metric": "sales_value",
+          "Publication": "larger-001",
+          "Filters": "article_id = 'missing-article'; TRUE",
+          "SQL": "0E-21",
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Empty",
+          "Metric": "known_customers",
+          "Publication": "larger-001",
+          "Filters": "article_id = 'missing-article'; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Empty",
+          "Metric": "average_line_value",
+          "Publication": "larger-001",
+          "Filters": "article_id = 'missing-article'; TRUE",
+          "SQL": null,
+          "DAX": null,
+          "Difference": null,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Empty",
+          "Metric": "unknown_article_lines",
+          "Publication": "larger-001",
+          "Filters": "article_id = 'missing-article'; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Empty",
+          "Metric": "unknown_article_rate",
+          "Publication": "larger-001",
+          "Filters": "article_id = 'missing-article'; TRUE",
+          "SQL": null,
+          "DAX": null,
+          "Difference": null,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Empty",
+          "Metric": "channel_share",
+          "Publication": "larger-001",
+          "Filters": "article_id = 'missing-article'; TRUE",
+          "SQL": null,
+          "DAX": null,
+          "Difference": null,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Empty",
+          "Metric": "repeat_customers",
+          "Publication": "larger-001",
+          "Filters": "article_id = 'missing-article'; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Empty",
+          "Metric": "repeat_customer_rate",
+          "Publication": "larger-001",
+          "Filters": "article_id = 'missing-article'; TRUE",
+          "SQL": null,
+          "DAX": null,
+          "Difference": null,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Empty",
+          "Metric": "unknown_customer_lines",
+          "Publication": "larger-001",
+          "Filters": "article_id = 'missing-article'; TRUE",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008 / Channel 1",
+          "Metric": "transaction_lines",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; channel_key = 1",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008 / Channel 1",
+          "Metric": "sales_value",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; channel_key = 1",
+          "SQL": "8.000000000000000000000",
+          "DAX": 8,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008 / Channel 1",
+          "Metric": "known_customers",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; channel_key = 1",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008 / Channel 1",
+          "Metric": "average_line_value",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; channel_key = 1",
+          "SQL": "8.00000000000000000000000000000",
+          "DAX": 8,
+          "Difference": 0,
+          "Tolerance": 0.0001,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008 / Channel 1",
+          "Metric": "unknown_article_lines",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; channel_key = 1",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008 / Channel 1",
+          "Metric": "unknown_article_rate",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; channel_key = 1",
+          "SQL": 0.0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008 / Channel 1",
+          "Metric": "channel_share",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; channel_key = 1",
+          "SQL": "0.615384615384615385",
+          "DAX": 0.6153846153846154,
+          "Difference": 0,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008 / Channel 1",
+          "Metric": "repeat_customers",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; channel_key = 1",
+          "SQL": 0,
+          "DAX": 0,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008 / Channel 1",
+          "Metric": "repeat_customer_rate",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; channel_key = 1",
+          "SQL": null,
+          "DAX": null,
+          "Difference": null,
+          "Tolerance": 1e-06,
+          "Status": "PASSED"
+        },
+        {
+          "Case": "Article 0008 / Channel 1",
+          "Metric": "unknown_customer_lines",
+          "Publication": "larger-001",
+          "Filters": "article_id = '0008'; channel_key = 1",
+          "SQL": 1,
+          "DAX": 1,
+          "Difference": 0,
+          "Tolerance": 0,
+          "Status": "PASSED"
+        }
+      ]
+    },
+    "personal_practice": {
+      "spoken_rehearsal_seconds": null,
+      "independent_reviewer_feedback": null,
+      "note": "Prepared narration and verified artifact route; no claim of personal speaking rehearsal or independent authorship"
+    }
+  }
+}

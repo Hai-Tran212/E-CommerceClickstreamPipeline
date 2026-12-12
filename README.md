@@ -18,4 +18,6 @@ Validated with synthetic fixtures and a real H&M sample of 1,000 transaction lin
 
 The [Power BI report](reports/phase5/Ecommerce.pbix) presents sales and pipeline quality for the synthetic fixture. See its [refresh guide and validation](docs/phase5_reporting.md).
 
+For a fresh checkout, follow the [tested handoff guide](docs/handoff.md). The [completion record](docs/phase6_gate.md) links decisions, record lineage, failure investigations, and a demo route.
+
 See the [run guide](docs/phase4_architecture.md), [metric definitions](docs/metric_dictionary.md), and [sample validation results](docs/real_sample_validation.md).

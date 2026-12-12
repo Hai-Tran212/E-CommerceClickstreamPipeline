@@ -1,0 +1,10 @@
+# Use together with docker-compose.yaml and a separate Compose project name.
+# Container-only ports allow a clean-checkout review beside an existing lab.
+services:
+  postgres_phase4:
+    ports: !reset []
+  catalog_api:
+    image: ecommerce-phase6:handoff
+    ports: !reset []
+  worker:
+    image: ecommerce-phase6:handoff

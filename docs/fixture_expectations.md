@@ -10,7 +10,7 @@ All files are synthetic practice data, not H&M source records. Read IDs as exact
 
 | Scenario | Transaction deliveries | Customer lookup | Article lookup |
 | --- | --- | --- | --- |
-| Baseline | [transactions.csv](../../practice/fixtures/transactions.csv) | [customers.csv](../../practice/fixtures/customers.csv) | [articles.csv](../../practice/fixtures/articles.csv) |
+| Baseline | [transactions.csv](../tests/fixtures/phase2/transactions.csv) | [customers.csv](../tests/fixtures/phase2/customers.csv) | [articles.csv](../tests/fixtures/phase2/articles.csv) |
 | Extended quality cases | Baseline plus [transactions_extra.csv](../tests/fixtures/phase0/transactions_extra.csv), appended in file order | Baseline customer lookup | Baseline article lookup |
 | Late lookup arrival | Same extended deliveries | [customers_after_arrival.csv](../tests/fixtures/phase0/customers_after_arrival.csv) | [articles_after_arrival.csv](../tests/fixtures/phase0/articles_after_arrival.csv) |
 
