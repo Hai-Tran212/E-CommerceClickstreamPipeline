@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "audit_23",
+  "position": {
+    "x": 24,
+    "y": 396,
+    "z": 23,
+    "width": 1232,
+    "height": 160,
+    "tabOrder": 23
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Latest attempted run: isolated controlled failure; trusted publication retained'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pipeline_audit"
+                    }
+                  },
+                  "Property": "latest_attempt_run"
+                }
+              },
+              "queryRef": "pipeline_audit.latest_attempt_run",
+              "nativeQueryRef": "Attempted run"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pipeline_audit"
+                    }
+                  },
+                  "Property": "latest_attempt_status"
+                }
+              },
+              "queryRef": "pipeline_audit.latest_attempt_status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pipeline_audit"
+                    }
+                  },
+                  "Property": "latest_attempt_failed_task"
+                }
+              },
+              "queryRef": "pipeline_audit.latest_attempt_failed_task",
+              "nativeQueryRef": "Failed task"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pipeline_audit"
+                    }
+                  },
+                  "Property": "latest_attempt_blocked"
+                }
+              },
+              "queryRef": "pipeline_audit.latest_attempt_blocked",
+              "nativeQueryRef": "Publication blocked"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pipeline_audit"
+                    }
+                  },
+                  "Property": "attempt_scope"
+                }
+              },
+              "queryRef": "pipeline_audit.attempt_scope",
+              "nativeQueryRef": "Scope"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

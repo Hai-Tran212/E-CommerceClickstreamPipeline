@@ -1,0 +1,30 @@
+table quarantine_reasons
+	lineageTag: 2a6064b8-138e-42e2-8984-d69d97332c50
+
+	column publication_id
+		dataType: string
+		lineageTag: d68c8274-af5b-439e-b93c-073e17f0d5a2
+		summarizeBy: none
+		sourceColumn: publication_id
+
+	column reason
+		dataType: string
+		lineageTag: bfd44783-01ed-4c50-8678-b935aaefd20e
+		summarizeBy: none
+		sourceColumn: reason
+
+	column reason_occurrences
+		dataType: int64
+		lineageTag: e28bfbf1-0948-494b-b531-03dc802f2e42
+		summarizeBy: none
+		sourceColumn: reason_occurrences
+
+	partition quarantine_reasons = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ReportDataRoot & "/quarantine_reasons.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"publication_id", type text}, {"reason", type text}, {"reason_occurrences", Int64.Type}}, "en-US")
+				in
+				    Typed

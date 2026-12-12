@@ -1,0 +1,307 @@
+{
+    "model":  {
+                  "tables":  [
+                                 {
+                                     "name":  "fact_sales_transactions",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "source_record_id",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "date_key",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "customer_key",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "article_key",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "channel_key",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "customer_id",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "article_id",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "sales_channel_id",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "transaction_date",
+                                                         "dataType":  "dateTime"
+                                                     },
+                                                     {
+                                                         "name":  "_source_version",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "_source_file",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "_source_record_id",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "transaction_count",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "sales_value",
+                                                         "dataType":  "decimal"
+                                                     }
+                                                 ],
+                                     "measures":  [
+                                                      {
+                                                          "name":  "Transaction Lines",
+                                                          "expression":  "\nCOALESCE(\n    COUNTROWS(fact_sales_transactions),\n    0\n)",
+                                                          "formatString":  "0",
+                                                          "description":  null
+                                                      },
+                                                      {
+                                                          "name":  "Sales Value",
+                                                          "expression":  "\nCOALESCE(\n    SUM(fact_sales_transactions[sales_value]),\n    0\n)",
+                                                          "formatString":  "#,0.00",
+                                                          "description":  null
+                                                      },
+                                                      {
+                                                          "name":  "Known Purchasing Customers",
+                                                          "expression":  "\nCOALESCE(\n    CALCULATE(\n        DISTINCTCOUNT(fact_sales_transactions[customer_key]),\n        KEEPFILTERS(\n            fact_sales_transactions[customer_key] \u003c\u003e -1\n        )\n    ),\n    0\n)",
+                                                          "formatString":  "0",
+                                                          "description":  null
+                                                      },
+                                                      {
+                                                          "name":  "Average Value per Transaction Line",
+                                                          "expression":  "\nDIVIDE(\n    [Sales Value],\n    [Transaction Lines]\n)",
+                                                          "formatString":  "#,0.00",
+                                                          "description":  null
+                                                      },
+                                                      {
+                                                          "name":  "Unknown Article Lines",
+                                                          "expression":  "COALESCE(CALCULATE(COUNTROWS(fact_sales_transactions), KEEPFILTERS(fact_sales_transactions[article_key] = -1)), 0)",
+                                                          "formatString":  "0",
+                                                          "description":  "Accepted sales lines mapped to Unknown article, intersected with current selections."
+                                                      },
+                                                      {
+                                                          "name":  "Unknown Article Rate",
+                                                          "expression":  "DIVIDE([Unknown Article Lines], [Transaction Lines])",
+                                                          "formatString":  "0.0%",
+                                                          "description":  "Unknown article lines divided by selected accepted sales lines; blank when the selected population is empty."
+                                                      },
+                                                      {
+                                                          "name":  "Channel Share",
+                                                          "expression":  "DIVIDE([Sales Value], CALCULATE([Sales Value], REMOVEFILTERS(dim_channels)))",
+                                                          "formatString":  "0.0%",
+                                                          "description":  "Selected channel Sales Value divided by all-channel Sales Value, preserving date, article and customer selections. Use channel-dimension fields for slicers and axes."
+                                                      }
+                                                  ]
+                                 },
+                                 {
+                                     "name":  "dim_articles",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "article_id",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "product_code",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "prod_name",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "product_type_no",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "product_type_name",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "product_group_name",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "graphical_appearance_no",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "graphical_appearance_name",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "colour_group_code",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "colour_group_name",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "perceived_colour_value_id",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "perceived_colour_value_name",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "perceived_colour_master_id",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "perceived_colour_master_name",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "department_no",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "department_name",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "index_code",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "index_name",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "index_group_no",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "index_group_name",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "section_no",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "section_name",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "garment_group_no",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "garment_group_name",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "detail_desc",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "article_key",
+                                                         "dataType":  "int64"
+                                                     }
+                                                 ]
+                                 },
+                                 {
+                                     "name":  "dim_customers",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "customer_id",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "FN",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "Active",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "club_member_status",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "fashion_news_frequency",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "age",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "postal_code",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "customer_key",
+                                                         "dataType":  "int64"
+                                                     }
+                                                 ]
+                                 },
+                                 {
+                                     "name":  "dim_channels",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "channel_key",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "channel_code",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "channel_label",
+                                                         "dataType":  "string"
+                                                     },
+                                                     {
+                                                         "name":  "provenance",
+                                                         "dataType":  "string"
+                                                     }
+                                                 ]
+                                 },
+                                 {
+                                     "name":  "dim_dates",
+                                     "columns":  [
+                                                     {
+                                                         "name":  "date_key",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "full_date",
+                                                         "dataType":  "dateTime"
+                                                     },
+                                                     {
+                                                         "name":  "year",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "month",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "quarter",
+                                                         "dataType":  "int64"
+                                                     },
+                                                     {
+                                                         "name":  "day_of_month",
+                                                         "dataType":  "int64"
+                                                     }
+                                                 ]
+                                 }
+                             ]
+              }
+}

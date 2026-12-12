@@ -1,0 +1,162 @@
+table pipeline_audit
+	lineageTag: 7754d4d1-a043-4961-b2e5-35924808b4be
+
+	column publication_id
+		dataType: string
+		lineageTag: 7dd2adf9-5dde-4d03-a7fa-45da2520cee6
+		summarizeBy: none
+		sourceColumn: publication_id
+
+	column published_at_utc
+		dataType: string
+		lineageTag: 81231aa9-38b8-4fca-9b16-b729a75c5fa2
+		summarizeBy: none
+		sourceColumn: published_at_utc
+
+	column source_version
+		dataType: string
+		lineageTag: 94efc31c-638f-403d-8c48-c96af15a9541
+		summarizeBy: none
+		sourceColumn: source_version
+
+	column availability_window_end_utc
+		dataType: string
+		lineageTag: 53c8e7fe-0f89-4992-86d9-6b4671a3a258
+		summarizeBy: none
+		sourceColumn: availability_window_end_utc
+
+	column publication_age_days
+		dataType: double
+		lineageTag: 2829a4ff-736c-4b47-b985-bdd817bb8dcb
+		summarizeBy: none
+		sourceColumn: publication_age_days
+
+	column freshness_target_hours
+		dataType: double
+		lineageTag: fc8157f3-2e98-46ce-a61f-5d0843756b96
+		summarizeBy: none
+		sourceColumn: freshness_target_hours
+
+	column publication_freshness
+		dataType: string
+		lineageTag: d646c6ba-4642-4105-802a-83f5c18abae9
+		summarizeBy: none
+		sourceColumn: publication_freshness
+
+	column accepted_events
+		dataType: int64
+		lineageTag: d4851b05-09ac-48e4-86b0-d59cb61b1cc1
+		summarizeBy: none
+		sourceColumn: accepted_events
+
+	column distinct_events
+		dataType: int64
+		lineageTag: 2963b966-2e86-4a54-8e31-347ec13d1372
+		summarizeBy: none
+		sourceColumn: distinct_events
+
+	column quarantined_events
+		dataType: int64
+		lineageTag: e078e5d1-d13d-4d2a-8490-f26b4cd286bb
+		summarizeBy: none
+		sourceColumn: quarantined_events
+
+	column quarantine_fraction
+		dataType: double
+		lineageTag: 42f02a8a-73c2-4909-862a-8780834123ec
+		summarizeBy: none
+		sourceColumn: quarantine_fraction
+
+	column reconciliation_status
+		dataType: string
+		lineageTag: dbd2c84f-0c84-44ff-a601-dc6145e1ec80
+		summarizeBy: none
+		sourceColumn: reconciliation_status
+
+	column row_difference
+		dataType: int64
+		lineageTag: 6324f0c4-904a-43ce-ab2f-fb550f86ff46
+		summarizeBy: none
+		sourceColumn: row_difference
+
+	column value_difference
+		dataType: double
+		lineageTag: 8b8e6c99-18e1-41a4-96d3-672beab6b012
+		summarizeBy: none
+		sourceColumn: value_difference
+
+	column incomplete_catalog_articles
+		dataType: int64
+		lineageTag: d51d8043-d251-42bc-8728-bbf9463714b0
+		summarizeBy: none
+		sourceColumn: incomplete_catalog_articles
+
+	column inspected_catalog_articles
+		dataType: int64
+		lineageTag: 8a8173b7-3798-4e34-972c-75b5f7765ffb
+		summarizeBy: none
+		sourceColumn: inspected_catalog_articles
+
+	column latest_attempt_run
+		dataType: string
+		lineageTag: 3fb0b81c-caac-4580-9ef4-4dc4f0a3e066
+		summarizeBy: none
+		sourceColumn: latest_attempt_run
+
+	column latest_attempt_number
+		dataType: int64
+		lineageTag: ac400c81-85f9-4dec-be8d-e0abfa2b4dc6
+		summarizeBy: none
+		sourceColumn: latest_attempt_number
+
+	column latest_attempt_status
+		dataType: string
+		lineageTag: ccc55c0c-3ef1-4239-96de-6207dfbdf44e
+		summarizeBy: none
+		sourceColumn: latest_attempt_status
+
+	column latest_attempt_failed_task
+		dataType: string
+		lineageTag: 16315a16-e47b-4194-a18d-b5106a76a86e
+		summarizeBy: none
+		sourceColumn: latest_attempt_failed_task
+
+	column latest_attempt_blocked
+		dataType: string
+		lineageTag: 8ee29626-8920-4607-b224-994fdda418dd
+		summarizeBy: none
+		sourceColumn: latest_attempt_blocked
+
+	column attempt_scope
+		dataType: string
+		lineageTag: 8e7a3a7f-ca9c-4814-b1b0-b3ef7cea1b19
+		summarizeBy: none
+		sourceColumn: attempt_scope
+
+	column audit_exported_at_utc
+		dataType: string
+		lineageTag: bf37288e-7062-4581-9d86-6ad2175ff7aa
+		summarizeBy: none
+		sourceColumn: audit_exported_at_utc
+
+	column source_scope
+		dataType: string
+		lineageTag: ccf079fe-a0cf-4796-9989-c1a5b3202bef
+		summarizeBy: none
+		sourceColumn: source_scope
+
+	column gold_completion_sha256
+		dataType: string
+		lineageTag: 39060bf8-4adf-431b-b603-ad94e3f629ae
+		summarizeBy: none
+		sourceColumn: gold_completion_sha256
+
+	partition pipeline_audit = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ReportDataRoot & "/pipeline_audit.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"publication_id", type text}, {"published_at_utc", type text}, {"source_version", type text}, {"availability_window_end_utc", type text}, {"publication_age_days", type number}, {"freshness_target_hours", type number}, {"publication_freshness", type text}, {"accepted_events", Int64.Type}, {"distinct_events", Int64.Type}, {"quarantined_events", Int64.Type}, {"quarantine_fraction", type number}, {"reconciliation_status", type text}, {"row_difference", Int64.Type}, {"value_difference", type number}, {"incomplete_catalog_articles", Int64.Type}, {"inspected_catalog_articles", Int64.Type}, {"latest_attempt_run", type text}, {"latest_attempt_number", Int64.Type}, {"latest_attempt_status", type text}, {"latest_attempt_failed_task", type text}, {"latest_attempt_blocked", type text}, {"attempt_scope", type text}, {"audit_exported_at_utc", type text}, {"source_scope", type text}, {"gold_completion_sha256", type text}}, "en-US")
+				in
+				    Typed

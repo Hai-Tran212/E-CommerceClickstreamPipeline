@@ -1,0 +1,215 @@
+table fact_sales_transactions
+	lineageTag: 4ae878c5-252c-4973-9e80-edcf1c53c00a
+
+	measure 'Transaction Lines' =
+
+			COALESCE(
+			    COUNTROWS(fact_sales_transactions),
+			    0
+			)
+		formatString: 0
+		lineageTag: c619efed-085b-4c01-95bb-6a6a5ff3ae13
+
+	measure 'Sales Value' =
+
+			COALESCE(
+			    SUM(fact_sales_transactions[sales_value]),
+			    0
+			)
+		formatString: #,0.00
+		lineageTag: 93574d23-f143-44d4-923d-6c59cd7be32e
+
+	measure 'Known Purchasing Customers' =
+
+			COALESCE(
+			    CALCULATE(
+			        DISTINCTCOUNT(fact_sales_transactions[customer_key]),
+			        KEEPFILTERS(
+			            fact_sales_transactions[customer_key] <> -1
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 6211bdb0-5d76-440c-a0ab-e95e4d284c0a
+
+	measure 'Average Value per Transaction Line' =
+
+			DIVIDE(
+			    [Sales Value],
+			    [Transaction Lines]
+			)
+		formatString: #,0.00
+		lineageTag: 6fd3c2f2-e7d5-4c88-ba8d-1c9c31e811c4
+
+	/// Accepted sales lines mapped to Unknown article, intersected with current selections.
+	measure 'Unknown Article Lines' = COALESCE(CALCULATE(COUNTROWS(fact_sales_transactions), KEEPFILTERS(fact_sales_transactions[article_key] = -1)), 0)
+		formatString: 0
+		lineageTag: 96021369-328d-4067-a839-55b4fd70c33c
+
+	/// Unknown article lines divided by selected accepted sales lines; blank when the selected population is empty.
+	measure 'Unknown Article Rate' = DIVIDE([Unknown Article Lines], [Transaction Lines])
+		formatString: 0.0%
+		lineageTag: b0365315-f83c-44cb-a2ac-7713a0bdf762
+
+	/// Selected channel Sales Value divided by all-channel Sales Value, preserving date, article and customer selections. Use channel-dimension fields for slicers and axes.
+	measure 'Channel Share' = DIVIDE([Sales Value], CALCULATE([Sales Value], REMOVEFILTERS(dim_channels)))
+		formatString: 0.0%
+		lineageTag: 11eadbe2-8e6c-4f45-a3a4-dc3974948e4d
+
+	/// Known customers active on at least two distinct dates within the current date/article/channel selection; not order count or lifetime activity.
+	measure 'Customers Active on 2+ Dates' = VAR Customers = FILTER(VALUES(fact_sales_transactions[customer_key]), fact_sales_transactions[customer_key] <> -1) RETURN COALESCE(COUNTROWS(FILTER(Customers, CALCULATE(DISTINCTCOUNT(fact_sales_transactions[date_key])) >= 2)), 0)
+		formatString: 0
+		lineageTag: 304093f7-55d0-4654-8bc2-b4a1dd72065c
+
+	/// Selected known customers active on two or more selected dates divided by selected known purchasing customers.
+	measure 'Repeat Customer Rate' = DIVIDE([Customers Active on 2+ Dates], [Known Purchasing Customers])
+		formatString: 0.0%
+		lineageTag: 6fc9d7ab-0fdc-44b7-a88a-1552ac749afb
+
+	/// Selected accepted lines mapped to Unknown customer.
+	measure 'Unknown Customer Lines' = COALESCE(CALCULATE(COUNTROWS(fact_sales_transactions), KEEPFILTERS(fact_sales_transactions[customer_key] = -1)), 0)
+		formatString: 0
+		lineageTag: f580f47e-f759-4992-8102-90cc898811f1
+
+	/// Unknown customer lines divided by selected accepted lines.
+	measure 'Unknown Customer Rate' = DIVIDE([Unknown Customer Lines], [Transaction Lines])
+		formatString: 0.0%
+		lineageTag: 01a1066b-5856-42c0-af03-7d784b88d734
+
+	/// Selected sales value for known products with sales; Unknown and products without sales return blank.
+	measure 'Known Product Sales Value' = IF(SELECTEDVALUE(dim_articles[article_key], -1) <> -1 && [Transaction Lines] > 0, [Sales Value])
+		formatString: #,0.00
+		lineageTag: 6c48ec59-fc5d-4af6-a519-c89d2c628c41
+
+	/// Dense rank over known products with sales in the selected population. Equal values share a rank; no Top-N truncation.
+	measure 'Known Product Rank' = IF(NOT ISBLANK([Known Product Sales Value]), RANKX(FILTER(ALLSELECTED(dim_articles), dim_articles[article_key] <> -1 && CALCULATE([Transaction Lines]) > 0), [Sales Value], , DESC, DENSE))
+		formatString: 0
+		lineageTag: 0d61ad29-8881-4f5f-9e22-ddaaed63e8fa
+
+	/// Trusted publication loaded by the report; independent of report slicers.
+	measure 'Published Release' = SELECTEDVALUE(pipeline_audit[publication_id], "Unavailable")
+		lineageTag: 47d88461-2ee6-41b5-bb92-1778e117fc89
+
+	/// Distinct quarantined events in the published pipeline scope; does not change with sales slicers.
+	measure 'Quarantined Events' = MAX(pipeline_audit[quarantined_events])
+		formatString: 0
+		lineageTag: f8e7842b-3940-4823-998f-8d4eec892e28
+
+	/// Published quarantined distinct events divided by all safe distinct events; separate from accepted-only Gold.
+	measure 'Quarantine Rate' = MAX(pipeline_audit[quarantine_fraction])
+		formatString: 0.0%
+		lineageTag: 8bda2445-c2ff-4493-966b-bfec1d9f8460
+
+	/// Published catalog records missing optional detail descriptions / inspected catalog records. Unknown dimension member is excluded.
+	measure 'Catalog Missing Description Rate' = DIVIDE(MAX(pipeline_audit[incomplete_catalog_articles]), MAX(pipeline_audit[inspected_catalog_articles]))
+		formatString: 0.0%
+		lineageTag: 1149a43d-4ab0-4c15-ab07-22e81171ff6e
+
+	/// Timestamp of exported audit snapshot, not current retail activity.
+	measure 'Audit Export UTC' = SELECTEDVALUE(pipeline_audit[audit_exported_at_utc], "Unavailable")
+		lineageTag: 1bcc1e0c-73b9-4cc5-b78c-34ba8457eef7
+
+	column source_record_id
+		dataType: string
+		lineageTag: 3e38c703-9802-4ff8-a93b-a4ee841d1589
+		summarizeBy: none
+		sourceColumn: source_record_id
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 6a18519b-a4a1-45d4-b436-9ddbc84cb9c7
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column customer_key
+		dataType: int64
+		isHidden
+		lineageTag: 4bc73ee4-1460-4ad8-9151-d801b2510ee9
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column article_key
+		dataType: int64
+		isHidden
+		lineageTag: deb86f11-d255-4deb-a4b2-ffbef228d89e
+		summarizeBy: none
+		sourceColumn: article_key
+
+	column channel_key
+		dataType: int64
+		isHidden
+		lineageTag: 7d6a2c85-d5e4-4ba4-a2a4-712bfc5988a1
+		summarizeBy: none
+		sourceColumn: channel_key
+
+	column customer_id
+		dataType: string
+		lineageTag: 165d7c5f-2f1e-4055-97ad-2178ef338e4b
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column article_id
+		dataType: string
+		lineageTag: d70958d7-a942-4727-8388-cea6679f2ed1
+		summarizeBy: none
+		sourceColumn: article_id
+
+	column sales_channel_id
+		dataType: string
+		lineageTag: 0c1d1c1c-905f-4f17-a665-063584dd4ea8
+		summarizeBy: none
+		sourceColumn: sales_channel_id
+
+	column transaction_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: ffcea41b-726b-491e-9f77-66a8ce6e539d
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column _source_version
+		dataType: string
+		isHidden
+		lineageTag: 76614664-817b-450e-81e3-9c5c7a5fbcbc
+		summarizeBy: none
+		sourceColumn: _source_version
+
+	column _source_file
+		dataType: string
+		isHidden
+		lineageTag: c5669096-4883-4e1b-af5e-36a4171fbed1
+		summarizeBy: none
+		sourceColumn: _source_file
+
+	column _source_record_id
+		dataType: string
+		isHidden
+		lineageTag: 5dc2a3c9-7d75-40b9-9b6b-d6dd4e8d9cfb
+		summarizeBy: none
+		sourceColumn: _source_record_id
+
+	column transaction_count
+		dataType: int64
+		lineageTag: ccc29916-abad-4660-9dba-d4820b3e442f
+		summarizeBy: none
+		sourceColumn: transaction_count
+
+	column sales_value
+		dataType: decimal
+		lineageTag: ba206e4d-af00-4dba-8e41-c7e9b27fae71
+		summarizeBy: none
+		sourceColumn: sales_value
+
+	partition fact_sales_transactions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ReportDataRoot & "/fact_sales_transactions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"source_record_id", type text}, {"date_key", Int64.Type}, {"customer_key", Int64.Type}, {"article_key", Int64.Type}, {"channel_key", Int64.Type}, {"customer_id", type text}, {"article_id", type text}, {"sales_channel_id", type text}, {"transaction_date", type date}, {"_source_version", type text}, {"_source_file", type text}, {"_source_record_id", type text}, {"transaction_count", Int64.Type}, {"sales_value", Currency.Type}}, "en-US")
+				in
+				    Typed

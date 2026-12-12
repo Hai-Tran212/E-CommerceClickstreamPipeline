@@ -1,0 +1,37 @@
+table dim_channels
+	lineageTag: 668c76df-d004-4369-b6fe-31f86adabdc7
+
+	column channel_key
+		dataType: int64
+		isHidden
+		lineageTag: 1b691ce5-3b0b-4568-b934-6b30f73773bb
+		summarizeBy: none
+		sourceColumn: channel_key
+
+	column channel_code
+		dataType: string
+		lineageTag: 9222c3b1-d756-48d5-97a3-5b67cff39f27
+		summarizeBy: none
+		sourceColumn: channel_code
+
+	column channel_label
+		dataType: string
+		lineageTag: 4730089c-3ee6-4f21-9cd7-2119310179e3
+		summarizeBy: none
+		sourceColumn: channel_label
+
+	column provenance
+		dataType: string
+		lineageTag: bbcc3097-f877-492f-a5e0-635c342b49dd
+		summarizeBy: none
+		sourceColumn: provenance
+
+	partition dim_channels = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ReportDataRoot & "/dim_channels.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"channel_key", Int64.Type}, {"channel_code", type text}, {"channel_label", type text}, {"provenance", type text}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,52 @@
+table dim_dates
+	lineageTag: 0ac56f78-20b5-43ef-9916-da8b7c554ca1
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: dd5ded64-af9d-4878-88dc-5ccf0c13ec3e
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: a1e21d89-5392-448d-ac9a-3ddd12b5f080
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		lineageTag: 19e2b978-2ca4-49cd-ba2c-75cbad00b110
+		summarizeBy: none
+		sourceColumn: year
+
+	column month
+		dataType: int64
+		lineageTag: e9236beb-10cb-4ad0-8736-aa4f68febdbe
+		summarizeBy: none
+		sourceColumn: month
+
+	column quarter
+		dataType: int64
+		lineageTag: 9a2996c5-40e7-4a3e-8456-45ffdb32f8c2
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column day_of_month
+		dataType: int64
+		lineageTag: 8fd436b2-7542-4016-8ab9-520b5238d65c
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	partition dim_dates = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ReportDataRoot & "/dim_dates.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date_key", Int64.Type}, {"full_date", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"quarter", Int64.Type}, {"day_of_month", Int64.Type}}, "en-US")
+				in
+				    Typed

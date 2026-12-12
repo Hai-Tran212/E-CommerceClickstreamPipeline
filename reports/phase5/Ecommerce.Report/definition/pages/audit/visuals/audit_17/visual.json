@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "audit_17",
+  "position": {
+    "x": 24,
+    "y": 80,
+    "z": 17,
+    "width": 1232,
+    "height": 160,
+    "tabOrder": 17
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Trusted publication and historical source coverage'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pipeline_audit"
+                    }
+                  },
+                  "Property": "publication_id"
+                }
+              },
+              "queryRef": "pipeline_audit.publication_id",
+              "nativeQueryRef": "Published run"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pipeline_audit"
+                    }
+                  },
+                  "Property": "published_at_utc"
+                }
+              },
+              "queryRef": "pipeline_audit.published_at_utc",
+              "nativeQueryRef": "Published UTC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pipeline_audit"
+                    }
+                  },
+                  "Property": "availability_window_end_utc"
+                }
+              },
+              "queryRef": "pipeline_audit.availability_window_end_utc",
+              "nativeQueryRef": "Replay window end UTC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pipeline_audit"
+                    }
+                  },
+                  "Property": "publication_freshness"
+                }
+              },
+              "queryRef": "pipeline_audit.publication_freshness",
+              "nativeQueryRef": "Freshness (24h target)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

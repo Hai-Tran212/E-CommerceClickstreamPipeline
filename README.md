@@ -16,4 +16,6 @@ A local Python workflow coordinates these stages, checks that records and totals
 
 Validated with synthetic fixtures and a real H&M sample of 1,000 transaction lines. Full-dataset execution remains unverified. The source interfaces simulate ingestion from static snapshots.
 
+The [Power BI report](reports/phase5/Ecommerce.pbix) presents sales and pipeline quality for the synthetic fixture. See its [refresh guide and validation](docs/phase5_reporting.md).
+
 See the [run guide](docs/phase4_architecture.md), [metric definitions](docs/metric_dictionary.md), and [sample validation results](docs/real_sample_validation.md).

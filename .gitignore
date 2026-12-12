@@ -33,3 +33,7 @@ data/
 
 # Interview-only inputs; keep application test fixtures tracked
 /tests/fixtures/phase0_assessment/
+
+# Power BI local caches and settings; report/model definitions remain tracked.
+**/.pbi/
+**/*.pbix.bak

@@ -1,0 +1,169 @@
+table dim_articles
+	lineageTag: e8429153-acc1-4382-aa69-fca810cf8ab4
+
+	column article_id
+		dataType: string
+		lineageTag: d56eeeef-5a44-4c17-b33b-5985846ad5bd
+		summarizeBy: none
+		sourceColumn: article_id
+
+	column product_code
+		dataType: string
+		lineageTag: e75e1e3d-1d9e-498c-8c14-7c70d5152f5f
+		summarizeBy: none
+		sourceColumn: product_code
+
+	column prod_name
+		dataType: string
+		lineageTag: 8b3d7507-8e31-4420-b857-769692a7c564
+		summarizeBy: none
+		sourceColumn: prod_name
+
+	column product_type_no
+		dataType: int64
+		lineageTag: db6398af-a219-40b1-a310-037ac8518444
+		summarizeBy: none
+		sourceColumn: product_type_no
+
+	column product_type_name
+		dataType: string
+		lineageTag: af3368c0-0694-4671-894c-108172b76d10
+		summarizeBy: none
+		sourceColumn: product_type_name
+
+	column product_group_name
+		dataType: string
+		lineageTag: c8d301b5-076e-49e1-846d-9d8c0696a1f5
+		summarizeBy: none
+		sourceColumn: product_group_name
+
+	column graphical_appearance_no
+		dataType: int64
+		lineageTag: 548a3605-aaa7-4220-8b8f-ac9961f2d45d
+		summarizeBy: none
+		sourceColumn: graphical_appearance_no
+
+	column graphical_appearance_name
+		dataType: string
+		lineageTag: 473dd2c3-019a-42c1-9555-2736399f93d2
+		summarizeBy: none
+		sourceColumn: graphical_appearance_name
+
+	column colour_group_code
+		dataType: int64
+		lineageTag: d418d779-4778-4187-b358-2b4526b3fbed
+		summarizeBy: none
+		sourceColumn: colour_group_code
+
+	column colour_group_name
+		dataType: string
+		lineageTag: a65c0bf7-0f01-4420-a8c2-47ad648f0750
+		summarizeBy: none
+		sourceColumn: colour_group_name
+
+	column perceived_colour_value_id
+		dataType: string
+		lineageTag: 2ec7f042-8de1-46ed-9e7c-3997642c0afd
+		summarizeBy: none
+		sourceColumn: perceived_colour_value_id
+
+	column perceived_colour_value_name
+		dataType: string
+		lineageTag: 2fbd26a3-259c-4078-a5b7-6c85bea27550
+		summarizeBy: none
+		sourceColumn: perceived_colour_value_name
+
+	column perceived_colour_master_id
+		dataType: string
+		lineageTag: b79c4e83-4a2e-4e73-ba0d-72fbb3656947
+		summarizeBy: none
+		sourceColumn: perceived_colour_master_id
+
+	column perceived_colour_master_name
+		dataType: string
+		lineageTag: cc5eae03-6a00-429e-9b10-0de39d643980
+		summarizeBy: none
+		sourceColumn: perceived_colour_master_name
+
+	column department_no
+		dataType: int64
+		lineageTag: e999f43f-81b9-4510-82a7-baad4b5aff1d
+		summarizeBy: none
+		sourceColumn: department_no
+
+	column department_name
+		dataType: string
+		lineageTag: 38ba8430-f042-41cc-87a4-ed6ad447c565
+		summarizeBy: none
+		sourceColumn: department_name
+
+	column index_code
+		dataType: string
+		lineageTag: df16607b-f178-4cf2-86f4-dfa349344cb9
+		summarizeBy: none
+		sourceColumn: index_code
+
+	column index_name
+		dataType: string
+		lineageTag: 33c0bc22-9d41-484e-895f-e7f07bdc8a51
+		summarizeBy: none
+		sourceColumn: index_name
+
+	column index_group_no
+		dataType: int64
+		lineageTag: 9eea930d-3ff9-49d7-8e2b-ad35743948e2
+		summarizeBy: none
+		sourceColumn: index_group_no
+
+	column index_group_name
+		dataType: string
+		lineageTag: 12e0e27d-da4c-4da2-b0e8-a6d1efa1bd0a
+		summarizeBy: none
+		sourceColumn: index_group_name
+
+	column section_no
+		dataType: int64
+		lineageTag: 17951088-a497-4adc-99bb-b4e785e5cf60
+		summarizeBy: none
+		sourceColumn: section_no
+
+	column section_name
+		dataType: string
+		lineageTag: a5798a9f-31bd-40f1-ac94-f2dccb13fe92
+		summarizeBy: none
+		sourceColumn: section_name
+
+	column garment_group_no
+		dataType: int64
+		lineageTag: 33dd2da9-ef12-4710-80e2-21efffb3daf7
+		summarizeBy: none
+		sourceColumn: garment_group_no
+
+	column garment_group_name
+		dataType: string
+		lineageTag: d68ed354-fc40-4a58-91ea-2fb77505303c
+		summarizeBy: none
+		sourceColumn: garment_group_name
+
+	column detail_desc
+		dataType: string
+		lineageTag: cc1d799a-93e2-4108-bc4b-743e6e1fa768
+		summarizeBy: none
+		sourceColumn: detail_desc
+
+	column article_key
+		dataType: int64
+		isHidden
+		lineageTag: 3a5ab116-f628-4703-ab23-c7254b38d6c0
+		summarizeBy: none
+		sourceColumn: article_key
+
+	partition dim_articles = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ReportDataRoot & "/dim_articles.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"article_id", type text}, {"product_code", type text}, {"prod_name", type text}, {"product_type_no", Int64.Type}, {"product_type_name", type text}, {"product_group_name", type text}, {"graphical_appearance_no", Int64.Type}, {"graphical_appearance_name", type text}, {"colour_group_code", Int64.Type}, {"colour_group_name", type text}, {"perceived_colour_value_id", type text}, {"perceived_colour_value_name", type text}, {"perceived_colour_master_id", type text}, {"perceived_colour_master_name", type text}, {"department_no", Int64.Type}, {"department_name", type text}, {"index_code", type text}, {"index_name", type text}, {"index_group_no", Int64.Type}, {"index_group_name", type text}, {"section_no", Int64.Type}, {"section_name", type text}, {"garment_group_no", Int64.Type}, {"garment_group_name", type text}, {"detail_desc", type text}, {"article_key", Int64.Type}}, "en-US")
+				in
+				    Typed

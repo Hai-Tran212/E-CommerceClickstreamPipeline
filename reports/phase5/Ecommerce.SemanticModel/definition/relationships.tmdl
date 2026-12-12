@@ -1,0 +1,15 @@
+relationship sales_article_key
+	fromColumn: fact_sales_transactions.article_key
+	toColumn: dim_articles.article_key
+
+relationship sales_customer_key
+	fromColumn: fact_sales_transactions.customer_key
+	toColumn: dim_customers.customer_key
+
+relationship sales_date_key
+	fromColumn: fact_sales_transactions.date_key
+	toColumn: dim_dates.date_key
+
+relationship sales_channel_key
+	fromColumn: fact_sales_transactions.channel_key
+	toColumn: dim_channels.channel_key

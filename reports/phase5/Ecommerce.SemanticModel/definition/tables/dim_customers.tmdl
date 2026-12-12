@@ -1,0 +1,61 @@
+table dim_customers
+	lineageTag: 21b552d0-26b9-406b-a987-361b12de2b3e
+
+	column customer_id
+		dataType: string
+		lineageTag: 78399253-6555-4db7-849f-377133822ae2
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column FN
+		dataType: int64
+		lineageTag: e73280ea-3600-42df-b16d-4cd2820fccbb
+		summarizeBy: none
+		sourceColumn: FN
+
+	column Active
+		dataType: int64
+		lineageTag: 023b05e6-5e01-4164-a72a-b2443cadb093
+		summarizeBy: none
+		sourceColumn: Active
+
+	column club_member_status
+		dataType: string
+		lineageTag: 298d18a9-1b18-4f21-9f8d-bd59ee5094db
+		summarizeBy: none
+		sourceColumn: club_member_status
+
+	column fashion_news_frequency
+		dataType: string
+		lineageTag: 3dffa4a2-91be-42bb-a53c-ecee4592c4ed
+		summarizeBy: none
+		sourceColumn: fashion_news_frequency
+
+	column age
+		dataType: int64
+		lineageTag: e588a982-e043-470c-a5cf-9e910faa5768
+		summarizeBy: none
+		sourceColumn: age
+
+	column postal_code
+		dataType: string
+		lineageTag: 3e3d0459-c505-453c-9ace-c236b9767f8d
+		summarizeBy: none
+		sourceColumn: postal_code
+
+	column customer_key
+		dataType: int64
+		isHidden
+		lineageTag: 63618228-719d-4594-9765-0a96c4573208
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	partition dim_customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ReportDataRoot & "/dim_customers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"customer_id", type text}, {"FN", Int64.Type}, {"Active", Int64.Type}, {"club_member_status", type text}, {"fashion_news_frequency", type text}, {"age", Int64.Type}, {"postal_code", type text}, {"customer_key", Int64.Type}}, "en-US")
+				in
+				    Typed
